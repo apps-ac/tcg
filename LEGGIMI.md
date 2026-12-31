@@ -1,5 +1,5 @@
 # TCG
-Versione 0.11.0
+Versione 0.15.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -37,4 +37,20 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Promo One Piece
 - Set `PR`: carte P- e versioni promo delle altre carte. In `VERSIONI` ogni riga promo ha in più: versione Limitless, 1 se la foto è indicativa, origine (posizione in `ORIGINI`, testo ufficiale).
 - Foto abbinate confrontando prodotto ufficiale e pagina prodotto di Limitless. Dove il prodotto non corrisponde, la foto è della stessa carta ma con scritta "Foto indicativa".
-- 23 carte P- giapponesi non hanno foto su Limitless: si vede il codice.
+- 23 carte P- giapponesi assenti su Limitless: link in `FP` dentro `index.html` (9 foto giapponesi da negozi, P-136–P-149 inglesi da TCGplayer). Le foto cinesi ufficiali di P-136–P-149 hanno un altro disegno: non usarle.
+
+## Album Pokémon
+- `album.js` (nuovo file, da caricare con gli altri): `POKE` nomi, `ALBSET` set, `ALBUM` carte speciali italiane e giapponesi con il numero dei Pokémon. Rare e holo (`RIS`) solo per i Pokémon senza carte speciali.
+- Rarità e carte giapponesi che mancano in TCGdex: Limitless. Le promo giapponesi restano `S-P`, `SV-P`, `M-P` negli id; nel link delle foto diventano `SP`, `SVP`, `MP`.
+- Gli album sono in `album` dentro la stessa chiave `le-mie-carte-v1`: `{nome, pk:[numeri], sc:{numero: id carta}}`. Le possedute sono le stesse della collezione (`pk:lingua:SET_numero`).
+- Le carte dei set non presenti (`alb`) non entrano nella scansione. Miniature: PokeAPI (link).
+- Carte con `1` finale: foto assente su Limitless, si vede nome e numero.
+
+## Da comprare
+- `want` nella stessa chiave `le-mie-carte-v1`: id carta -> prezzo massimo in euro (0 = non indicato). Una lista sola per One Piece e Pokémon, ordinata per gioco, set, lingua e numero.
+- "Presa" aggiunge una copia alla collezione e toglie la carta dalla lista, con Annulla.
+
+## Senza internet
+- `sw.js` (nuovo file, da caricare accanto a `index.html`). Funziona dopo una prima apertura con la connessione.
+- Memorie del browser: `tcg-file` (app) e `tcg-foto` (foto delle carte in lista e scelte negli album, miniature). Le altre foto non si salvano: si vedono numero e nome.
+- La lettura con la fotocamera ha bisogno della connessione; il codice a mano no.
