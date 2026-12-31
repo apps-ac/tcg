@@ -1,5 +1,5 @@
 # TCG
-Versione 0.24.0
+Versione 0.27.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -25,6 +25,8 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 
 ## Ere Pokémon
 - `ERE` in `index.html`: ogni era ha nome ed elenco dei set. Era Megaevoluzione in italiano: DLR, 30A, 30K, PBL, CRI, POR, ASC, PFL, MEG. In giapponese per ora solo il 30°.
+- Giapponese: 198 set in più oltre al 30° (carte.js, `JPK`, uno per riga; codici interni `jXY` e `jDS` per non confondersi con i set italiani; le chiavi salvate restano `pk:jp:CARTELLA_numero`). Dati: elenco ufficiale giapponese da PTCG-database (type-null, MIT), TCGdex, Bulbapedia (CC BY-NC-SA) per neo, VS, web, e-Card e PCG1-9, Pokémon Central Wiki per ADV2-5. Nei set con nomi tradotti male alla fonte il nome giapponese è ricostruito dal numero Pokédex; dove non è verificato manca. Foto (5° valore della carta): 0 Limitless, `j` `p` `w` Dittobase, un percorso = sito ufficiale pokemon-card.com, 2 = nessuna (solo Alph Lithograph di L1a). DP1-DP5 non hanno numero stampato di set: ordine del catalogo ufficiale, si mostra il DPBP#. Le carte comuni a Diamond e Pearl Collection stanno in entrambi. Esclusi mazzi, confezioni speciali, premi e promo senza numero. In GSET.jp i set per era; immagini delle ere in `J` dopo ERE.
+- Sette ere fino a HeartGold & SoulSilver (GS, PT, DP, EXE, EC, NE, WZ), 40 set usciti in italiano; mai in italiano: Base Set 2, Gym Heroes, Gym Challenge, Legendary Collection, EX Team Rocket Returns, EX Power Keepers, Supreme Victors. In TCGdex solo Set Base e Jungle hanno i nomi italiani: gli altri vengono da Pokémon Central Wiki (CC BY-NC-SA). Unown di EX Forze Segrete: `UF_A` ecc. Foto: Limitless in italiano per HeartGold & SoulSilver, TCGdex in inglese per le altre (cartelle in `TCD`), Pokémon TCG API per carte H di Aquapolis e Skyridge e Unown. Promo MEP (001-117 e 120) ed energie MEE 001-008 nell'era Megaevoluzione; le MEE 009-016 stanno nel 30°.
 - Era XY (EVO, STS, FCO, GEN, BKP, BKT, AOR, ROS, PRC, PHF, FFI, FLF, XY, KSS, promo XYP) ed era Nero e Bianco (PLB, PLF, PLS, BCR, DRV, DRX, DEX, NXD, NVI, EPO, BLW, promo BWP) in italiano. In TCGdex GEN, XYP, DRV e BWP sono solo in inglese: nomi italiani presi dalle stesse carte in altri set o letti dalle foto. Esclusi Legendary Treasures e Double Crisis: mai usciti in italiano (Pokémon Central Wiki), anche se Limitless ha le immagini. Le sei carte "Yellow A Alternate" sono le varianti con la lettera già presenti nei set.
 - Era Sole e Luna in italiano: CEC, HIF, UNM, UNB, DET, TEU, LOT, DRM, CES, FLI, UPR, CIN, SLG, BUS, GRI, SUM, promo SMP. Destino Sfuggente (HIF) in TCGdex è solo in inglese: nomi italiani presi dalle stesse carte in altri set o letti dalle foto. Escluse 17 carte senza nome e senza foto italiana: energie SUM 164-172, promo SM04 e SM108-SM114.
 - Era Spada e Scudo in italiano: CRZ, SIT, LOR, PGO, ASR, BRS, FST, CEL, EVS, CRE, BST, SHF, VIV, CPA, DAA, RCL, SSH, promo SP. Gallerie (TG, GG) e Tesoro Lucente (SV) stanno nel loro set. Collezione Classica di Gran Festa (`CEL_CC1`-`CC25`): nomi e numeri letti dalle foto italiane. Esclusi Futsal e 6 promo, senza nome italiano in TCGdex. In `PK` l'ottavo campo a 1 vuol dire foto assente.
@@ -32,6 +34,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Lo stesso numero può esistere in più set o lingue (per esempio 001/103 o 18/132): la scansione mostra le carte tra cui scegliere.
 - Colori dei set Pokémon (tranne il 30°) scelti in base al tema, non presi dalla confezione. Reverse holo e promo non incluse.
 
+- `SETC` in `index.html`: tre carte per il ventaglio di ogni set, scelte per rarità e popolarità.
 - Immagini delle ere in `ERE`: `carte` (ventaglio nell'elenco), `striscia` e `y` (illustrazione in testa all'era). Una nuova era le richiede tutte.
 
 
@@ -52,7 +55,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Rarità e carte giapponesi che mancano in TCGdex: Limitless. Le promo giapponesi restano `S-P`, `SV-P`, `M-P` negli id; nel link delle foto diventano `SP`, `SVP`, `MP`.
 - Gli album sono in `album` dentro la stessa chiave `le-mie-carte-v1`: `{nome, pk:[numeri], sc:{numero: id carta}}`. Le possedute sono le stesse della collezione (`pk:lingua:SET_numero`).
 - Le carte dei set non presenti (`alb`) non entrano nella scansione. Miniature: PokeAPI (link).
-- Carte con `1` finale: foto assente su Limitless. `urlFx` in `index.html` la prende da Dittobase (giapponesi) o da TCGdex, Pokémon TCG API e PkmnCards (italiane, scritta "Foto inglese"). Attenzione: Pokémon TCG API restituisce il dorso della carta quando la foto manca. Senza foto restano 21 carte: MCD24, SP 299-300, XYP 39, 46, 68 e una promo giapponese.
+- Carte con `1` finale: foto assente su Limitless. `urlFx` in `index.html` la prende da Dittobase (giapponesi) o da TCGdex, Pokémon TCG API e PkmnCards (italiane, scritta "Foto inglese"). Attenzione: Pokémon TCG API restituisce il dorso della carta quando la foto manca. Senza foto restano 22 carte: MEP 93, MCD24, SP 299-300, XYP 39, 46, 68 e una promo giapponese.
 
 ## Da comprare
 - `want` nella stessa chiave `le-mie-carte-v1`: id carta -> prezzo massimo in euro (0 = non indicato). Una lista sola per One Piece e Pokémon, ordinata per gioco, set, lingua e numero.
