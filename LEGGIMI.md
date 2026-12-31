@@ -1,5 +1,5 @@
 # TCG
-Versione 0.28.0
+Versione 0.29.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -73,3 +73,9 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Sfogliare le carte
 - `sheet(carta, elenco, extra)`: scheda con le carte vicine già pronte ai lati (`.sl`). L'elenco è quello visibile sullo schermo al momento del tocco, con ordine e filtri attivi.
 - Pagine dell'album: `albGira`, stesso gesto, con le pagine vicine pronte ai lati (`.foglio.la`).
+
+## Prezzi CardTrader (dalla 0.29.0)
+- Solo sulla carta aperta. Token in `localStorage` `tcg-ct-token`, mai nei file, mai in "Salva copia". Schede dei set (7 giorni), elenco set (3 giorni) e ultimi prezzi in Cache Storage `tcg-prezzi`; un prezzo si rilegge dopo 12 ore (CardTrader aggiorna circa una volta al giorno).
+- `CTN`: nome del set su CardTrader (dal sito, 31/12/2026); per il giapponese, se manca, vale `TIT`. Senza set su CardTrader: SM0 e alcuni mazzi giapponesi dell'album.
+- `abbina()`: stesso numero, stesso totale, stesso Pokemon; se restano dubbi sceglie l'utente, scelta salvata in `S.ct` (entra nella copia).
+- Filtro: CT Zero, venditori PRO, Near Mint o Mint, lingua della carta; fuori gradate, firmate, alterate e reverse.
