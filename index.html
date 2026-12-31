@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le mie carte</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Le mie carte">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17171a;--sub:#5f5f68;--soft:#f1f1f4;--line:#e3e3e8;--c:#fff;--on:#17171a;--act:#17171a;--acton:#fff;--go:#17171a}
+/* colori presi dalle confezioni ufficiali dei set */
+[data-s=OP18]{--c:#c4182b;--on:#fff;--act:#c4182b;--acton:#fff;--go:#b01526;--soft:#f8eced;--line:#eecfd2}
+[data-s=OP17]{--c:#e2b22e;--on:#2e1d12;--act:#e2b22e;--acton:#2e1d12;--go:#a03420;--soft:#fbf3dc;--line:#ecd9a0}
+[data-s=OP16]{--c:#141012;--on:#fff;--act:#a3282a;--acton:#fff;--go:#a3282a;--soft:#f0ecec;--line:#d9cfcf}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;min-height:44px}button{cursor:pointer;background:var(--soft);padding:0 14px}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+header{background:var(--c);color:var(--on);border-bottom:1px solid var(--line);transition:background .2s;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;display:flex;align-items:center;gap:12px}
+h1{font-size:28px;line-height:1.1;margin:0;flex:1}header button{background:color-mix(in srgb,var(--on) 13%,transparent);color:var(--on)}
+main{padding:16px;max-width:900px;margin:auto}h2{font-size:22px;margin:0 0 12px}p{margin:0 0 12px}.sub{color:var(--sub);font-size:14px}
+.pick{display:flex;background:var(--soft);border-radius:12px;margin-bottom:12px}.pick button{flex:1;background:none;padding:0 6px}.pick [aria-pressed=true]{background:var(--act);color:var(--acton)}
+.big{display:block;width:100%;text-align:left;padding:18px;margin-bottom:12px;border-radius:16px}.big b{display:block;font-size:24px}.big:disabled{opacity:.55}.big.on{background:#17171a;color:#fff}.big.on .sub{color:#d6d6dc}.big[data-s]{background:var(--c);color:var(--on);padding:22px 18px}.big[data-s] b{font-size:30px;line-height:1.1}.big[data-s] .sub{color:var(--on)}.big[data-s] .bar{background:color-mix(in srgb,var(--on) 25%,transparent)}.big[data-s] .bar i{background:var(--on)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}
+.card{position:relative}.card>.im{display:block;width:100%;padding:0;background:none;border-radius:7px;min-height:0}
+.pic{display:grid;place-items:center;aspect-ratio:600/838;border-radius:7px;background:var(--soft);overflow:hidden;font-size:13px;text-align:center;position:relative}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.no .pic img{filter:grayscale(1);opacity:.38}.cap{font-size:13px;margin-top:4px;line-height:1.25}
+.add{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;background:none;display:grid;place-items:center}.add span{background:var(--act);color:var(--acton);border:2px solid #fff;border-radius:16px;min-width:32px;height:32px;line-height:28px;font-weight:700}
+input[type=search]{width:100%;background:var(--soft);padding:0 14px;margin-bottom:12px;font-size:16px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:2}nav button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:13px;color:var(--sub);min-height:64px}nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav [aria-current=page]{color:var(--go);font-weight:700}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;overflow:auto}dialog::backdrop{background:#000a}.in{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.top{display:flex;gap:12px;align-items:start}.top h2{flex:1}main>.top{margin-bottom:12px}#di .top{margin-bottom:12px}.hero{max-width:min(270px,68vw);margin:0 auto 14px}.hero .pic{border-radius:14px}
+.qty{display:flex;align-items:center;gap:12px;justify-content:center}.qty button{width:56px;height:52px;font-size:26px;background:var(--act);color:var(--acton);padding:0}.qty b{font-size:30px;min-width:48px;text-align:center}
+.cam{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-height:58dvh;width:100%;margin-bottom:12px;color:#fff}.cam video{width:100%;height:100%;object-fit:cover}.box{position:absolute;left:15%;width:70%;top:43%;height:14%;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 999px #0007}.cam p{position:absolute;inset:auto 12px 12px;margin:0;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 140px}.main{background:var(--act);color:var(--acton)}label.btn{display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--soft);cursor:pointer;padding:0 12px}label.btn:focus-within{outline:3px solid var(--go)}label input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center;z-index:3}
+footer{margin-top:28px;font-size:13px;color:var(--sub)}footer a{color:inherit}
+</style></head><body>
+<header><h1 id="tit">Le mie carte</h1><button id="cambia">Giochi</button></header>
+<main id="m"></main>
+<nav id="nav" aria-label="Sezioni">
+<button data-v="consulta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="16" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v14"/></svg>Consulta</button>
+<button data-v="scansiona"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M6 12h12"/></svg>Scansiona</button>
+<button data-v="collezione"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8"/><rect x="14" y="3" width="7" height="8"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.500h7M17.500 14v7"/></svg>Collezione</button>
+<button data-v="tutte"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Possedute</button></nav>
+<dialog id="d" aria-label="Carta"><div class="in" id="di"></div></dialog><div id="toast" role="status" hidden></div>
+<script src="carte.js"></script>
+<script>{
+const VERSIONE='0.2.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V=VERSIONI.map(([l,set,n,img,va,r,promo])=>({id:'op:'+l+':'+img,l,set,n,img,va,r,promo})),BY=Object.fromEntries(V.map(v=>[v.id,v]));
+const SETS=[...new Set(V.map(v=>v.set))].sort().reverse();
+let S={own:{},lang:'jp'};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.own)S={...S,...x}}catch{}
+let view='giochi',set=null,filt='tutte',q='',stream=null,run=0,ocr=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('Salvataggio non riuscito')}};
+let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2500)};
+const url=v=>`https://${v.l=='jp'?'www':'en'}.onepiece-cardgame.com/images/cardlist/card/${v.img}.png`;
+const nome=v=>CARTE[v.n][v.l=='jp'?0:1]||CARTE[v.n][1]||CARTE[v.n][0];
+const tipo=v=>{const k=(v.img.match(/_([a-z]+)(\d+)$/)||[])[2];return({SP:'Speciale',TR:'Treasure'}[v.r]||{base:'Base',parallel:'Parallel',reprint:'Ristampa'}[v.va]||v.va)+(k&&v.va!='base'&&!/^(SP|TR)$/.test(v.r)?' '+k:'')+(v.promo?', promo':'')};
+const pic=(v,big)=>`<span class="pic"><span>${esc(v.n)}<br>${esc(tipo(v))}</span><img ${big?'':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" alt="${esc(nome(v))}" src="${url(v)}"></span>`;
+document.addEventListener('load',e=>{if(e.target.tagName=='IMG')e.target.previousElementSibling.hidden=true},true);
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
+const qt=v=>S.own[v.id]||0;
+const card=(v,add)=>`<div class="card ${add&&!qt(v)?'no':''}" data-c="${v.id}"><button class="im" data-open="${v.id}" aria-label="${esc(v.n+' '+nome(v)+', '+tipo(v))}">${pic(v)}</button>${add?`<button class="add" data-add="${v.id}" aria-label="Aggiungi ${esc(v.n)}"><span>${qt(v)||'+'}</span></button>`:''}<div class="cap"><b>${esc(v.n)}</b><br>${esc(v.r+' · '+tipo(v))}</div></div>`;
+const pick=(o,cur,name)=>`<div class="pick">${o.map(([k,t])=>`<button data-${name}="${k}" aria-pressed="${k==cur}">${t}</button>`).join('')}</div>`;
+const lang=()=>pick([['jp','Giapponese'],['en','Inglese']],S.lang,'lang');
+const inSet=s=>V.filter(v=>v.set==s&&v.l==S.lang);
+const match=v=>{const k=q.trim().toLowerCase();return !k||[v.n,...CARTE[v.n].slice(0,2)].some(x=>x.toLowerCase().includes(k))};
+const search='<input type="search" id="q" placeholder="Cerca codice o nome" aria-label="Cerca codice o nome">';
+const NOMI={OP18:'The Dominance of God',OP17:'The World’s Strongest Warriors',OP16:'The Time of Battle'};
+const setBtn=s=>{const a=inSet(s),h=a.filter(qt).length;return `<button class="big" data-s="${s}" data-set="${s}"><b>${s}</b><span class="sub">${NOMI[s]||''}<br>${view=='collezione'?h+' possedute su '+a.length:a.length+' versioni'}</span>${view=='collezione'?`<div class="bar"><i style="width:${h/a.length*100}%"></i></div>`:''}</button>`};
+function grid(){const g=$('g');if(!g)return;let a;
+ if(view=='tutte')a=V.filter(qt).sort((x,y)=>y.set.localeCompare(x.set)||x.l.localeCompare(y.l));else a=inSet(set);
+ if(view=='collezione'&&filt!='tutte')a=a.filter(v=>!!qt(v)==(filt=='mie'));
+ a=a.filter(match);
+ if(view=='tutte'){const t=V.reduce((s,v)=>s+qt(v),0);$('tot').textContent=`${V.filter(qt).length} carte diverse, ${t} copie in totale`}
+ if(view=='tutte')g.innerHTML=a.map(v=>card(v,1).replace('</b><br>',` ${v.l=='jp'?'JP':'EN'}</b><br>`)).join('');else g.innerHTML=a.map(v=>card(v,view=='collezione')).join('');
+ $('vuoto').hidden=a.length>0}
+const tema=(e,s)=>s?e.dataset.s=s:delete e.dataset.s;
+function draw(){stop();$('nav').hidden=view=='giochi';$('cambia').hidden=view=='giochi';$('tit').textContent=view=='giochi'?'Le mie carte':'One Piece';const dentro=set&&(view=='consulta'||view=='collezione');tema(document.body,dentro?set:'');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--c').trim();
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const vuoto='<p id="vuoto" hidden>Nessuna carta da mostrare.</p>';
+ if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco><b>One Piece</b><span class="sub">${SETS.join(', ')}, giapponese e inglese</span></button><button class="big" disabled><b>Pokémon</b><span class="sub">In arrivo</span></button><footer><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18. Immagini dal sito ufficiale Bandai. App personale, non ufficiale.</footer>`;
+ else if(view=='scansiona')scanView();
+ else if(view=='tutte'){m.innerHTML=`<h2>Tutte le mie carte</h2><p class="sub" id="tot"></p>${search}<div class="grid" id="g"></div>${vuoto}<footer><p>La collezione è salvata solo su questo dispositivo.</p><div class="row"><button id="exp">Salva copia</button><label class="btn">Ripristina copia<input type="file" id="imp" accept=".json,application/json"></label></div></footer>`;grid()}
+ else if(!set)m.innerHTML=`<h2>${view=='consulta'?'Consulta i set':'La mia collezione'}</h2>${lang()}${SETS.map(setBtn).join('')}`;
+ else{m.innerHTML=`<div class="top"><h2>${set}<span class="sub" style="display:block;font-weight:400">${NOMI[set]||''}</span></h2><button data-set="">Tutti i set</button></div>${lang()}${view=='collezione'?pick([['tutte','Tutte'],['mie','Possedute'],['no','Mancanti']],filt,'filt'):''}${search}<div class="grid" id="g"></div>${vuoto}`;grid()}
+ if($('q'))$('q').value=q}
+function change(id,n){const x=Math.max(0,(S.own[id]||0)+n);x?S.own[id]=x:delete S.own[id];save();
+ document.querySelectorAll(`[data-c="${id}"]`).forEach(c=>{const a=c.querySelector('.add span');if(a){a.textContent=x||'+';c.classList.toggle('no',!x)}});if($('n'))$('n').textContent=x}
+function sheet(v){tema(d,v.set);$('di').innerHTML=`<div class="top"><h2>${esc(nome(v))}</h2><button data-close>Chiudi</button></div><div class="hero">${pic(v,1)}</div><p style="text-align:center"><b>${esc(v.n)}</b> · ${esc(v.r)} · ${esc(tipo(v))} · ${v.l=='jp'?'Giapponese':'Inglese'}</p><div class="qty"><button data-q="-1" data-id="${v.id}" aria-label="Togli una copia">−</button><b id="n" aria-live="polite">${qt(v)}</b><button data-q="1" data-id="${v.id}" aria-label="Aggiungi una copia">+</button></div>`;if(!d.open)d.showModal();d.scrollTop=0}
+let code=null;
+function choose(n){code=n;tema(d,'');const a=V.filter(v=>v.n==n&&v.l==S.lang);$('di').innerHTML=`<div class="top"><h2>${esc(n)}</h2><button data-close>Chiudi</button></div>${lang()}<p>${a.length?'Tocca la versione che hai:':'Nessuna versione in questa lingua.'}</p><div class="grid">${a.map(v=>card(v)).join('')}</div>`;if(!d.open)d.showModal()}
+/* lettura del codice */
+const fix=s=>s.replace(/[OQD]/g,'0').replace(/[IL|]/g,'1').replace(/Z/g,'2').replace(/S/g,'5').replace(/B/g,'8');
+function find(t){const r=/([O0Q]P|ST|EB|PRB)[-–—. ]?([0-9OQDILZSB|]{2})[-–—. ]{0,2}([0-9OQDILZSB|]{3})/g;let x,alt=null;t=t.toUpperCase();while(x=r.exec(t)){const n=x[1].replace(/^[0Q]/,'O')+fix(x[2])+'-'+fix(x[3]);if(CARTE[n])return n;alt=alt||n}return alt}
+const msg=s=>{if($('msg'))$('msg').textContent=s};
+function reader(){return ocr||(ocr=(async()=>{if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+ const w=await Tesseract.createWorker('eng',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'});await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-',tessedit_pageseg_mode:'11'});return w})().catch(e=>{ocr=null;throw e}))}
+function prep(src,x,y,w,h,W,inv){const c=document.createElement('canvas');c.width=W;c.height=Math.round(h*W/w);const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,x,y,w,h,0,0,c.width,c.height);const p=g.getImageData(0,0,c.width,c.height),a=p.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const k=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=k;if(k<lo)lo=k;if(k>hi)hi=k}const s=255/Math.max(1,hi-lo);for(let i=0;i<a.length;i+=4){let k=(a[i]-lo)*s;if(inv)k=255-k;a[i]=a[i+1]=a[i+2]=k}g.putImageData(p,0,0);return c}
+function got(n){if(CARTE[n]){stop();msg('Letto '+n+'. Pronto per un\'altra carta.');choose(n);return true}msg(n+': set non ancora presente');return false}
+function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;if($('go')){$('go').textContent='Avvia fotocamera';$('cam').hidden=true}}
+function scanView(){m.innerHTML=`<h2>Scansiona una carta</h2>${lang()}<div class="cam" id="cam" hidden><video id="vid" playsinline muted autoplay></video><div class="box"></div></div><p id="msg" role="status">Metti nel riquadro il codice in basso a destra, per esempio OP17-001.</p><div class="row"><button class="main" id="go">Avvia fotocamera</button><label class="btn">Usa una foto<input type="file" id="foto" accept="image/*"></label></div><form id="man" class="row" style="margin-top:20px"><input type="search" id="cod" aria-label="Codice a mano" placeholder="Codice a mano: OP17-001" autocapitalize="characters" autocomplete="off" style="margin:0;flex:2 1 200px"><button style="flex:1 1 90px">Cerca</button></form>`}
+async function cam(){if(stream)return stop();const id=++run;msg('Apro la fotocamera…');
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});if(id!=run)return s.getTracks().forEach(t=>t.stop());stream=s}catch{return msg('Fotocamera non disponibile. Controlla il permesso o usa una foto.')}
+ $('cam').hidden=false;$('go').textContent='Ferma';const v=$('vid');v.srcObject=stream;await v.play().catch(()=>{});
+ const t=stream.getVideoTracks()[0],z=t.getCapabilities?.().zoom;if(z&&z.max>=2)t.applyConstraints({advanced:[{zoom:2}]}).catch(()=>{});
+ msg('Preparo la lettura…');let w;try{w=await reader()}catch{if(id==run)msg('Lettore non scaricato: serve la connessione.');return}
+ if(id==run)msg('Inquadra il codice. Tieni fermo il telefono.');let giro=0;
+ while(id==run){if(v.videoWidth){const r=v.getBoundingClientRect(),k=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),vicino=giro%4>1,inv=giro%2==1,bw=r.width*(vicino?.55:.96)/k,bh=r.height*(vicino?.11:.17)/k;
+  const c=prep(v,(v.videoWidth-bw)/2,(v.videoHeight-bh)/2,bw,bh,1200,inv);giro++;
+  try{const n=find((await w.recognize(c)).data.text);if(id!=run)return;if(n&&got(n))return}catch{}}
+  await new Promise(r=>setTimeout(r,150))}}
+async function foto(f){stop();const id=run,u=URL.createObjectURL(f);msg('Leggo la foto…');try{const i=new Image;i.src=u;await i.decode();const w=await reader(),W=i.naturalWidth,H=i.naturalHeight;let alt=null;
+ for(const [x,y,ww,hh] of [[.45,.7,.55,.3],[0,.5,1,.5],[0,0,1,1]])for(const inv of[true,false]){const n=find((await w.recognize(prep(i,W*x,H*y,W*ww,H*hh,Math.min(2400,Math.max(1400,W*ww)),inv))).data.text);if(id!=run)return;if(CARTE[n])return got(n);alt=alt||n}
+ msg(alt?alt+': set non ancora presente':'Codice non letto. Riprova più da vicino o scrivilo a mano.')}catch{if(id==run)msg('Foto non leggibile o connessione assente.')}finally{URL.revokeObjectURL(u)}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target==d)d.close();return}const D=b.dataset;
+ if(b.id=='cambia'){view='giochi';draw()}else if('gioco'in D){view='consulta';set=null;draw()}
+ else if(D.v){view=D.v;set=null;q='';draw();scrollTo(0,0)}else if('set'in D){set=D.set||null;q='';draw();scrollTo(0,0)}
+ else if(D.lang){S.lang=D.lang;save();if(d.open){choose(code);document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang))}else if(view=='scansiona')document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang));else draw()}
+ else if(D.filt){filt=D.filt;draw()}else if(D.open)sheet(BY[D.open]);else if(D.add){change(D.add,1);toast(BY[D.add].n+' aggiunta')}
+ else if(D.q)change(D.id,+D.q);else if('close'in D)d.close();else if(b.id=='go')cam();
+ else if(b.id=='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,...S},null,1)],{type:'application/json'}));a.download='le-mie-carte-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}});
+d.addEventListener('close',()=>{if(view=='collezione'&&!set)draw();else grid()});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;grid()}});
+document.addEventListener('submit',e=>{e.preventDefault();const n=find($('cod').value);n?got(n):msg('Codice non valido.')});
+document.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(e.target.id=='foto')foto(f);else{try{const x=JSON.parse(await f.text());if(x.app!=KEY||!x.own||typeof x.own!='object')throw 0;for(const[k,n]of Object.entries(x.own))if(Number.isInteger(n)&&n>0)S.own[k]=Math.max(S.own[k]||0,n);save();draw();toast('Copia ripristinata')}catch{toast('File non valido')}}e.target.value=''});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+draw()}</script></body></html>
