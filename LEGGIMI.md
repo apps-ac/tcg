@@ -1,5 +1,5 @@
 # TCG
-Versione 0.15.0
+Versione 0.21.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -25,6 +25,10 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 
 ## Ere Pokémon
 - `ERE` in `index.html`: ogni era ha nome ed elenco dei set. Era Megaevoluzione in italiano: DLR, 30A, 30K, PBL, CRI, POR, ASC, PFL, MEG. In giapponese per ora solo il 30°.
+- Era XY (EVO, STS, FCO, GEN, BKP, BKT, AOR, ROS, PRC, PHF, FFI, FLF, XY, KSS, promo XYP) ed era Nero e Bianco (PLB, PLF, PLS, BCR, DRV, DRX, DEX, NXD, NVI, EPO, BLW, promo BWP) in italiano. In TCGdex GEN, XYP, DRV e BWP sono solo in inglese: nomi italiani presi dalle stesse carte in altri set o letti dalle foto. Esclusi Legendary Treasures e Double Crisis: mai usciti in italiano (Pokémon Central Wiki), anche se Limitless ha le immagini. Le sei carte "Yellow A Alternate" sono le varianti con la lettera già presenti nei set.
+- Era Sole e Luna in italiano: CEC, HIF, UNM, UNB, DET, TEU, LOT, DRM, CES, FLI, UPR, CIN, SLG, BUS, GRI, SUM, promo SMP. Destino Sfuggente (HIF) in TCGdex è solo in inglese: nomi italiani presi dalle stesse carte in altri set o letti dalle foto. Escluse 17 carte senza nome e senza foto italiana: energie SUM 164-172, promo SM04 e SM108-SM114.
+- Era Spada e Scudo in italiano: CRZ, SIT, LOR, PGO, ASR, BRS, FST, CEL, EVS, CRE, BST, SHF, VIV, CPA, DAA, RCL, SSH, promo SP. Gallerie (TG, GG) e Tesoro Lucente (SV) stanno nel loro set. Collezione Classica di Gran Festa (`CEL_CC1`-`CC25`): nomi e numeri letti dalle foto italiane. Esclusi Futsal e 6 promo, senza nome italiano in TCGdex. In `PK` l'ottavo campo a 1 vuol dire foto assente.
+- Era Scarlatto e Violetto in italiano: WHT, BLK, DRI, JTG, PRE, SSP, SCR, SFA, TWM, TEF, PAF, PAR, MEW (151), OBF, PAL, SVI, promo SVP, energie SVE. Escluso My First Battle: in TCGdex quasi senza nomi italiani.
 - Lo stesso numero può esistere in più set o lingue (per esempio 001/103 o 18/132): la scansione mostra le carte tra cui scegliere.
 - Colori dei set Pokémon (tranne il 30°) scelti in base al tema, non presi dalla confezione. Reverse holo e promo non incluse.
 
@@ -40,7 +44,8 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - 23 carte P- giapponesi assenti su Limitless: link in `FP` dentro `index.html` (9 foto giapponesi da negozi, P-136–P-149 inglesi da TCGplayer). Le foto cinesi ufficiali di P-136–P-149 hanno un altro disegno: non usarle.
 
 ## Album Pokémon
-- `album.js` (nuovo file, da caricare con gli altri): `POKE` nomi, `ALBSET` set, `ALBUM` carte speciali italiane e giapponesi con il numero dei Pokémon. Rare e holo (`RIS`) solo per i Pokémon senza carte speciali.
+- `album.js`: `POKE` nomi, `ALBSET` set, `ALBUM` tutte le carte dei Pokémon italiane e giapponesi, raggruppate per lingua e set: `[numero, nome, gruppo, numeri dei Pokémon, 1 se manca la foto]`. Gruppi di rarità in `GR` e `FAM` dentro `index.html`; scelta ricordata in `S.fa`.
+- Foto Galleria allenatori: su Limitless TG e GG sono senza zero davanti (`TG1`), negli id restano `TG01`.
 - Rarità e carte giapponesi che mancano in TCGdex: Limitless. Le promo giapponesi restano `S-P`, `SV-P`, `M-P` negli id; nel link delle foto diventano `SP`, `SVP`, `MP`.
 - Gli album sono in `album` dentro la stessa chiave `le-mie-carte-v1`: `{nome, pk:[numeri], sc:{numero: id carta}}`. Le possedute sono le stesse della collezione (`pk:lingua:SET_numero`).
 - Le carte dei set non presenti (`alb`) non entrano nella scansione. Miniature: PokeAPI (link).
@@ -54,3 +59,9 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - `sw.js` (nuovo file, da caricare accanto a `index.html`). Funziona dopo una prima apertura con la connessione.
 - Memorie del browser: `tcg-file` (app) e `tcg-foto` (foto delle carte in lista e scelte negli album, miniature). Le altre foto non si salvano: si vedono numero e nome.
 - La lettura con la fotocamera ha bisogno della connessione; il codice a mano no.
+
+## Possedute
+- Pannello "Ordina e filtra": divisione e ordine in `S.po`, filtri azzerati quando si cambia gioco. "Ultime aggiunte" segue l'ordine di inserimento in `own`. Oltre 120 carte si apre solo il primo gruppo.
+
+## Sfogliare le carte
+- `sheet(carta, elenco, extra)`: scheda con le carte vicine già pronte ai lati (`.sl`). L'elenco è quello visibile sullo schermo al momento del tocco, con ordine e filtri attivi.
