@@ -1,5 +1,5 @@
 # TCG
-Versione 0.21.0
+Versione 0.23.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -49,7 +49,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Rarità e carte giapponesi che mancano in TCGdex: Limitless. Le promo giapponesi restano `S-P`, `SV-P`, `M-P` negli id; nel link delle foto diventano `SP`, `SVP`, `MP`.
 - Gli album sono in `album` dentro la stessa chiave `le-mie-carte-v1`: `{nome, pk:[numeri], sc:{numero: id carta}}`. Le possedute sono le stesse della collezione (`pk:lingua:SET_numero`).
 - Le carte dei set non presenti (`alb`) non entrano nella scansione. Miniature: PokeAPI (link).
-- Carte con `1` finale: foto assente su Limitless, si vede nome e numero.
+- Carte con `1` finale: foto assente su Limitless. `urlFx` in `index.html` la prende da Dittobase (giapponesi) o da TCGdex, Pokémon TCG API e PkmnCards (italiane, scritta "Foto inglese"). Attenzione: Pokémon TCG API restituisce il dorso della carta quando la foto manca. Senza foto restano 21 carte: MCD24, SP 299-300, XYP 39, 46, 68 e una promo giapponese.
 
 ## Da comprare
 - `want` nella stessa chiave `le-mie-carte-v1`: id carta -> prezzo massimo in euro (0 = non indicato). Una lista sola per One Piece e Pokémon, ordinata per gioco, set, lingua e numero.
@@ -65,3 +65,4 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 
 ## Sfogliare le carte
 - `sheet(carta, elenco, extra)`: scheda con le carte vicine già pronte ai lati (`.sl`). L'elenco è quello visibile sullo schermo al momento del tocco, con ordine e filtri attivi.
+- Pagine dell'album: `albGira`, stesso gesto, con le pagine vicine pronte ai lati (`.foglio.la`).
