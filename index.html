@@ -43,9 +43,9 @@ footer{margin-top:28px;font-size:13px;color:var(--sub)}footer a{color:inherit}
 <button data-v="collezione"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8"/><rect x="14" y="3" width="7" height="8"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.500h7M17.500 14v7"/></svg>Collezione</button>
 <button data-v="tutte"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Possedute</button></nav>
 <dialog id="d" aria-label="Carta"><div class="in" id="di"></div></dialog><div id="toast" role="status" hidden></div>
-<script src="carte.js"></script>
+<script src="carte.js?v=0.3.0"></script>
 <script>{
-const VERSIONE='0.2.2',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
+const VERSIONE='0.3.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=VERSIONI.map(([l,set,n,img,va,r,promo])=>({id:'op:'+l+':'+img,l,set,n,img,va,r,promo})),BY=Object.fromEntries(V.map(v=>[v.id,v]));
 const SETS=[...new Set(V.map(v=>v.set))].sort().reverse();
@@ -81,7 +81,7 @@ const tema=(e,s)=>s?e.dataset.s=s:delete e.dataset.s;
 function draw(){stop();$('nav').hidden=view=='giochi';$('cambia').hidden=view=='giochi';$('tit').textContent=view=='giochi'?'TCG':'One Piece';const dentro=set&&(view=='consulta'||view=='collezione');tema(document.body,dentro?set:'');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--c').trim();
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  const vuoto='<p id="vuoto" hidden>Nessuna carta da mostrare.</p>';
- if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco><b>One Piece</b><span class="sub">${SETS.join(', ')}, giapponese e inglese</span></button><button class="big" disabled><b>Pokémon</b><span class="sub">In arrivo</span></button><footer><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18. Immagini: <a href="https://onepiece.limitlesstcg.com">Limitless TCG</a>, © Bandai e titolari. App personale, non ufficiale.</footer>`;
+ if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco><b>One Piece</b><span class="sub">${SETS.join(', ')}, giapponese e inglese</span></button><button class="big" disabled><b>Pokémon</b><span class="sub">In arrivo</span></button><footer><button id="agg" style="width:100%;margin-bottom:10px">Aggiorna versione</button><p id="aggm" role="status">Le carte salvate restano.</p><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18. Immagini: <a href="https://onepiece.limitlesstcg.com">Limitless TCG</a>, © Bandai e titolari. App personale, non ufficiale.</footer>`;
  else if(view=='scansiona')scanView();
  else if(view=='tutte'){m.innerHTML=`<h2>Tutte le mie carte</h2><p class="sub" id="tot"></p>${search}<div class="grid" id="g"></div>${vuoto}<footer><p>La collezione è salvata solo su questo dispositivo.</p><div class="row"><button id="exp">Salva copia</button><label class="btn">Ripristina copia<input type="file" id="imp" accept=".json,application/json"></label></div></footer>`;grid()}
  else if(!set)m.innerHTML=`<h2>${view=='consulta'?'Consulta i set':'La mia collezione'}</h2>${lang()}${SETS.map(setBtn).join('')}`;
@@ -92,6 +92,13 @@ function change(id,n){const x=Math.max(0,(S.own[id]||0)+n);x?S.own[id]=x:delete 
 function sheet(v){tema(d,v.set);$('di').innerHTML=`<div class="top"><h2>${esc(nome(v))}</h2><button data-close>Chiudi</button></div><div class="hero">${pic(v,1)}</div><p style="text-align:center"><b>${esc(v.n)}</b> · ${esc(v.r)} · ${esc(tipo(v))} · ${v.l=='jp'?'Giapponese':'Inglese'}</p><div class="qty"><button data-q="-1" data-id="${v.id}" aria-label="Togli una copia">−</button><b id="n" aria-live="polite">${qt(v)}</b><button data-q="1" data-id="${v.id}" aria-label="Aggiungi una copia">+</button></div>`;if(!d.open)d.showModal();d.scrollTop=0}
 let code=null;
 function choose(n){code=n;tema(d,'');const a=V.filter(v=>v.n==n&&v.l==S.lang);$('di').innerHTML=`<div class="top"><h2>${esc(n)}</h2><button data-close>Chiudi</button></div>${lang()}<p>${a.length?'Tocca la versione che hai:':'Nessuna versione in questa lingua.'}</p><div class="grid">${a.map(v=>card(v)).join('')}</div>`;if(!d.open)d.showModal()}
+/* cerca su GitHub la versione più recente e la ricarica saltando la memoria del browser */
+const piu=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++)if(a[i]!=b[i])return a[i]>b[i];return false};
+async function aggiorna(){const b=$('agg'),dì=t=>{if($('aggm'))$('aggm').textContent=t};b.disabled=true;dì('Controllo…');
+ try{const x=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!x.ok)throw 0;const n=((await x.text()).match(/VERSIONE='([\d.]+)'/)||[])[1];if(!n)throw 0;
+  if(piu(n,VERSIONE)){dì('Trovata la '+n+', aggiorno…');await Promise.all(['./','index.html','carte.js?v='+n].map(u=>fetch(u,{cache:'reload'})));return location.replace(location.pathname+'?v='+n)}
+  dì('Hai già l’ultima versione online: '+VERSIONE+'. Se hai appena caricato i file, riprova tra qualche minuto.')}catch{dì('Controllo non riuscito. Verifica la connessione.')}
+ b.disabled=false}
 /* lettura del codice */
 const fix=s=>s.replace(/[OQD]/g,'0').replace(/[IL|]/g,'1').replace(/Z/g,'2').replace(/S/g,'5').replace(/B/g,'8');
 function find(t){const r=/([O0Q]P|ST|EB|PRB)[-–—. ]?([0-9OQDILZSB|]{2})[-–—. ]{0,2}([0-9OQDILZSB|]{3})/g;let x,alt=null;t=t.toUpperCase();while(x=r.exec(t)){const n=x[1].replace(/^[0Q]/,'O')+fix(x[2])+'-'+fix(x[3]);if(CARTE[n])return n;alt=alt||n}return alt}
@@ -116,7 +123,7 @@ async function foto(f){stop();const id=run,u=URL.createObjectURL(f);msg('Leggo l
  for(const [x,y,ww,hh] of [[.45,.7,.55,.3],[0,.5,1,.5],[0,0,1,1]])for(const inv of[true,false]){const n=find((await w.recognize(prep(i,W*x,H*y,W*ww,H*hh,Math.min(2400,Math.max(1400,W*ww)),inv))).data.text);if(id!=run)return;if(CARTE[n])return got(n);alt=alt||n}
  msg(alt?alt+': set non ancora presente':'Codice non letto. Riprova più da vicino o scrivilo a mano.')}catch{if(id==run)msg('Foto non leggibile o connessione assente.')}finally{URL.revokeObjectURL(u)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target==d)d.close();return}const D=b.dataset;
- if(b.id=='cambia'){view='giochi';draw()}else if('gioco'in D){view='consulta';set=null;draw()}
+ if(b.id=='agg')aggiorna();else if(b.id=='cambia'){view='giochi';draw()}else if('gioco'in D){view='consulta';set=null;draw()}
  else if(D.v){view=D.v;set=null;q='';draw();scrollTo(0,0)}else if('set'in D){set=D.set||null;q='';draw();scrollTo(0,0)}
  else if(D.lang){S.lang=D.lang;save();if(d.open){choose(code);document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang))}else if(view=='scansiona')document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang));else draw()}
  else if(D.filt){filt=D.filt;draw()}else if(D.open)sheet(BY[D.open]);else if(D.add){change(D.add,1);toast(BY[D.add].n+' aggiunta')}
