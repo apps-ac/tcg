@@ -1,10 +1,10 @@
 # TCG
-Versione 0.8.0
+Versione 0.11.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
 - `index.html`: app. La versione è in `VERSIONE` e va cambiata anche in `carte.js?v=`: serve al pulsante "Aggiorna versione"; i colori dei set sono in cima agli stili (`data-s`).
-- `carte.js`: carte e versioni di OP18, EB05, OP17, OP16, OP15, EB04 (solo JP), OP14, EB03, OP13.
+- `carte.js`: carte e versioni di OP18, EB05, OP17, OP16, OP15, EB04 (solo JP), OP14, EB03, OP13, PRB02, OP12, OP11, EB02, OP10, OP09, OP08, PRB01, OP07, EB01, OP06, OP05, OP04, OP03, OP02, OP01.
 - La collezione è salvata nel telefono, chiave `le-mie-carte-v1`: non cambiarla. Le voci sono `op:lingua:immagine`.
 - Foto giapponesi di OP18 ed EB05: Samurai Sword Tokyo (base) e Fuji Card Shop (varianti, `FOTO_JP` in `carte.js`).
 - Altre immagini caricate da Limitless TCG (il sito Bandai le blocca fuori dalle sue pagine). Se manca una lingua, si usa la stessa versione nell'altra e compare "Foto inglese" o "Foto giapponese".
@@ -31,3 +31,10 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Copertina e menu
 - `#cop`: vetrina mostrata a ogni apertura, un tocco ovunque entra. Disegni originali in CSS e SVG.
 - `menu()`: aggiorna versione, salva e ripristina copia, crediti. La versione si legge solo qui.
+- PRB02: "Solo base" comprende le ristampe; `LIMP` abbina le promo P- alle foto.
+- PRB01: `LIMR` abbina le ristampe delle edizioni speciali; mancano ancora i mazzi ST.
+
+## Promo One Piece
+- Set `PR`: carte P- e versioni promo delle altre carte. In `VERSIONI` ogni riga promo ha in più: versione Limitless, 1 se la foto è indicativa, origine (posizione in `ORIGINI`, testo ufficiale).
+- Foto abbinate confrontando prodotto ufficiale e pagina prodotto di Limitless. Dove il prodotto non corrisponde, la foto è della stessa carta ma con scritta "Foto indicativa".
+- 23 carte P- giapponesi non hanno foto su Limitless: si vede il codice.
