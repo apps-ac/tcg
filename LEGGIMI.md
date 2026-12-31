@@ -1,5 +1,5 @@
 # TCG
-Versione 0.7.0
+Versione 0.8.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -27,3 +27,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - `ERE` in `index.html`: ogni era ha nome ed elenco dei set. Era Megaevoluzione in italiano: DLR, 30A, 30K, PBL, CRI, POR, ASC, PFL, MEG. In giapponese per ora solo il 30°.
 - Lo stesso numero può esistere in più set o lingue (per esempio 001/103 o 18/132): la scansione mostra le carte tra cui scegliere.
 - Colori dei set Pokémon (tranne il 30°) scelti in base al tema, non presi dalla confezione. Reverse holo e promo non incluse.
+
+## Copertina e menu
+- `#cop`: vetrina mostrata a ogni apertura, un tocco ovunque entra. Disegni originali in CSS e SVG.
+- `menu()`: aggiorna versione, salva e ripristina copia, crediti. La versione si legge solo qui.
