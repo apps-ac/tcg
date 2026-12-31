@@ -1,5 +1,5 @@
 # TCG
-Versione 0.27.0
+Versione 0.28.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -25,6 +25,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 
 ## Ere Pokémon
 - `ERE` in `index.html`: ogni era ha nome ed elenco dei set. Era Megaevoluzione in italiano: DLR, 30A, 30K, PBL, CRI, POR, ASC, PFL, MEG. In giapponese per ora solo il 30°.
+- Ventagli dei set (SETC, l'ultima carta sta al centro ed è la più cara): dal 31/12/2026 le carte di maggior valore. Pokémon: prezzi Cardmarket via TCGdex (mediana tra tendenza, 7 e 30 giorni; per l'italiano le carte inglesi, Pokémon diversi quando possibile). One Piece: prezzi TCGplayer via optcgapi.com. Dove il prezzo manca (molti set giapponesi, Gold Star, promo BW) scelta per rarità o per la carta occidentale corrispondente.
 - Giapponese: 198 set in più oltre al 30° (carte.js, `JPK`, uno per riga; codici interni `jXY` e `jDS` per non confondersi con i set italiani; le chiavi salvate restano `pk:jp:CARTELLA_numero`). Dati: elenco ufficiale giapponese da PTCG-database (type-null, MIT), TCGdex, Bulbapedia (CC BY-NC-SA) per neo, VS, web, e-Card e PCG1-9, Pokémon Central Wiki per ADV2-5. Nei set con nomi tradotti male alla fonte il nome giapponese è ricostruito dal numero Pokédex; dove non è verificato manca. Foto (5° valore della carta): 0 Limitless, `j` `p` `w` Dittobase, un percorso = sito ufficiale pokemon-card.com, 2 = nessuna (solo Alph Lithograph di L1a). DP1-DP5 non hanno numero stampato di set: ordine del catalogo ufficiale, si mostra il DPBP#. Le carte comuni a Diamond e Pearl Collection stanno in entrambi. Esclusi mazzi, confezioni speciali, premi e promo senza numero. In GSET.jp i set per era; immagini delle ere in `J` dopo ERE.
 - Sette ere fino a HeartGold & SoulSilver (GS, PT, DP, EXE, EC, NE, WZ), 40 set usciti in italiano; mai in italiano: Base Set 2, Gym Heroes, Gym Challenge, Legendary Collection, EX Team Rocket Returns, EX Power Keepers, Supreme Victors. In TCGdex solo Set Base e Jungle hanno i nomi italiani: gli altri vengono da Pokémon Central Wiki (CC BY-NC-SA). Unown di EX Forze Segrete: `UF_A` ecc. Foto: Limitless in italiano per HeartGold & SoulSilver, TCGdex in inglese per le altre (cartelle in `TCD`), Pokémon TCG API per carte H di Aquapolis e Skyridge e Unown. Promo MEP (001-117 e 120) ed energie MEE 001-008 nell'era Megaevoluzione; le MEE 009-016 stanno nel 30°.
 - Era XY (EVO, STS, FCO, GEN, BKP, BKT, AOR, ROS, PRC, PHF, FFI, FLF, XY, KSS, promo XYP) ed era Nero e Bianco (PLB, PLF, PLS, BCR, DRV, DRX, DEX, NXD, NVI, EPO, BLW, promo BWP) in italiano. In TCGdex GEN, XYP, DRV e BWP sono solo in inglese: nomi italiani presi dalle stesse carte in altri set o letti dalle foto. Esclusi Legendary Treasures e Double Crisis: mai usciti in italiano (Pokémon Central Wiki), anche se Limitless ha le immagini. Le sei carte "Yellow A Alternate" sono le varianti con la lettera già presenti nei set.
