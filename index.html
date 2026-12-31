@@ -8,8 +8,12 @@
 :root{color-scheme:light;--bg:#fff;--ink:#17171a;--sub:#5f5f68;--soft:#f1f1f4;--line:#e3e3e8;--c:#fff;--on:#17171a;--act:#17171a;--acton:#fff;--go:#17171a}
 /* colori presi dalle confezioni ufficiali dei set */
 [data-s=OP18]{--c:#c4182b;--on:#fff;--act:#c4182b;--acton:#fff;--go:#b01526;--soft:#f8eced;--line:#eecfd2}
+[data-s=EB05]{--c:#f3a6cc;--on:#33141f;--act:#f3a6cc;--acton:#33141f;--go:#a92763;--soft:#fdeef5;--line:#f3cfe0}
+[data-s=OP15]{--c:#ffe42e;--on:#12243f;--act:#1766ad;--acton:#fff;--go:#1766ad;--soft:#e9f3fb;--line:#c5dcef}
 [data-s=OP17]{--c:#e2b22e;--on:#2e1d12;--act:#e2b22e;--acton:#2e1d12;--go:#a03420;--soft:#fbf3dc;--line:#ecd9a0}
 [data-s=OP16]{--c:#141012;--on:#fff;--act:#a3282a;--acton:#fff;--go:#a3282a;--soft:#f0ecec;--line:#d9cfcf}
+[data-s="30A"]{--c:#ffd21f;--on:#12284f;--act:#1c56a6;--acton:#fff;--go:#1c56a6;--soft:#fff7d6;--line:#f0dd94}
+[data-s="30K"]{--c:#c9991c;--on:#241a00;--act:#c9991c;--acton:#241a00;--go:#7a5a00;--soft:#f8f1dd;--line:#e2cf98}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;min-height:44px}button{cursor:pointer;background:var(--soft);padding:0 14px}
@@ -18,7 +22,7 @@ header{background:var(--c);color:var(--on);border-bottom:1px solid var(--line);t
 h1{font-size:28px;line-height:1.1;margin:0;flex:1}header button{background:color-mix(in srgb,var(--on) 13%,transparent);color:var(--on)}
 main{padding:16px;max-width:900px;margin:auto}h2{font-size:22px;margin:0 0 12px}p{margin:0 0 12px}.sub{color:var(--sub);font-size:14px}
 .pick{display:flex;background:var(--soft);border-radius:12px;margin-bottom:12px}.pick button{flex:1;background:none;padding:0 6px}.pick [aria-pressed=true]{background:var(--act);color:var(--acton)}
-.big{display:block;width:100%;text-align:left;padding:18px;margin-bottom:12px;border-radius:16px}.big b{display:block;font-size:24px}.big:disabled{opacity:.55}.big.on{background:#17171a;color:#fff}.big.on .sub{color:#d6d6dc}.big[data-s]{background:var(--c);color:var(--on);padding:22px 18px}.big[data-s] b{font-size:30px;line-height:1.1}.big[data-s] .sub{color:var(--on)}.big[data-s] .bar{background:color-mix(in srgb,var(--on) 25%,transparent)}.big[data-s] .bar i{background:var(--on)}
+.big{display:block;width:100%;text-align:left;padding:18px;margin-bottom:12px;border-radius:16px}.big b{display:block;font-size:24px}.big:disabled{opacity:.55}.big.on{background:#17171a;color:#fff}.big.on .sub{color:#d6d6dc}.big{overflow-wrap:break-word}.big[data-s]{background:var(--c);color:var(--on);padding:22px 18px}.big[data-s] b{font-size:30px;line-height:1.1}.big[data-s] .sub{color:var(--on)}.big[data-s] .bar{background:color-mix(in srgb,var(--on) 25%,transparent)}.big[data-s] .bar i{background:var(--on)}
 .bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}
 .card{position:relative}.card>.im{display:block;width:100%;padding:0;background:none;border-radius:7px;min-height:0}
@@ -43,55 +47,65 @@ footer{margin-top:28px;font-size:13px;color:var(--sub)}footer a{color:inherit}
 <button data-v="collezione"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8"/><rect x="14" y="3" width="7" height="8"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.500h7M17.500 14v7"/></svg>Collezione</button>
 <button data-v="tutte"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Possedute</button></nav>
 <dialog id="d" aria-label="Carta"><div class="in" id="di"></div></dialog><div id="toast" role="status" hidden></div>
-<script src="carte.js?v=0.3.0"></script>
+<script src="carte.js?v=0.5.0"></script>
 <script>{
-const VERSIONE='0.3.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
+const VERSIONE='0.5.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const V=VERSIONI.map(([l,set,n,img,va,r,promo])=>({id:'op:'+l+':'+img,l,set,n,img,va,r,promo})),BY=Object.fromEntries(V.map(v=>[v.id,v]));
-const SETS=[...new Set(V.map(v=>v.set))].sort().reverse();
-let S={own:{},lang:'jp'};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.own)S={...S,...x}}catch{}
-let view='giochi',set=null,filt='tutte',q='',stream=null,run=0,ocr=null;
+const V=VERSIONI.map(([l,set,n,img,va,r,promo])=>({g:'op',id:'op:'+l+':'+img,l,set,n,img,va,r,promo})).concat(PK.map(([l,set,n,img,it,jp,r])=>({g:'pk',id:'pk:'+l+':'+img,l,set,n,img,it,jp,r}))),BY=Object.fromEntries(V.map(v=>[v.id,v]));
+const GSET={op:['OP18','EB05','OP17','OP16','OP15'],pk:['30A','30K']},SETS=[...GSET.op,...GSET.pk];/* dal più recente */
+const TIT={'30A':'30° Anniversario','30K':'30° Classic'},LNG={jp:'Giapponese',en:'Inglese',it:'Italiano'},pk=()=>gioco=='pk';
+let S={own:{},lang:'jp',langpk:'jp'};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.own)S={...S,...x}}catch{}
+let gioco='op',view='giochi',set=null,filt='tutte',q='',stream=null,run=0,ocr=null;
+const L=()=>pk()?S.langpk:S.lang;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('Salvataggio non riuscito')}};
 let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2500)};
-const url=v=>`https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/${v.n.split('-')[0]}/${v.img}_${v.l.toUpperCase()}.webp`;
+/* numero di versione usato da Limitless per le carte con codice di un altro set, controllato il 31/12/2026 */
+const LIM={OP18:{'OP13-012':2,'OP13-113':2,'OP17-040':2,'ST24-004':1,'ST34-004':1},EB05:{'OP11-041':4,'EB03-001':2,'OP11-022':2,'OP15-039':3,'OP14-041':2,'OP13-100':2,'OP14-033':4,'ST17-004':2,'OP17-081':1,'OP17-109':1,'OP01-016':8},OP17:{'EB04-061':3,'ST31-004':1,'OP13-028':2,'P-084':2,'ST27-005':1,'EB04-007':2,'ST32-002':1,'OP12-056':2,'P-107':1,'OP16-098':2,'OP14-108':3},OP16:{'ST15-005':4,'OP14-029':2,'OP10-045':2,'OP11-067':3,'OP14-084':2,'EB04-054':1},OP15:{'OP12-014':2,'OP13-031':1,'OP13-042':2,'ST26-005':1,'P-105':1,'EB02-052':2,'PRB02-014':2,'OP11-106':3,'OP13-037':1}};
+/* foto Pokémon: Limitless, tranne i tre Mew RGB giapponesi */
+const PKB='https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc',MEW={R:166,G:167,B:168};
+const urlPk=(v,big)=>v.img.startsWith('M6a_mew')?`https://assets.monzaptcg.com/cards/jp-aop-592/artofpkm-${MEW[v.img.slice(-1)]}/low.webp`:`${PKB}${v.l=='jp'?'/M6a':'i/'+v.img.split('_')[0]}/${v.img}_R_${v.l.toUpperCase()}_${big?'LG':'SM'}.png`;
+const lim=v=>LIM[v.set][v.n]?v.n+'_p'+LIM[v.set][v.n]:v.img;
+const url=(v,big)=>v.g=='pk'?urlPk(v,big):v.l=='jp'&&/OP18|EB05/.test(v.set)?(FOTO_JP[v.img]?'https://www.fujicardshop.com/wp-content/uploads/'+FOTO_JP[v.img]+'.webp':`https://samuraiswordtokyo.com/wp-content/uploads/sst-cardpics/op-jp/${v.img}-320.webp`):`https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/${v.n.split('-')[0]}/${lim(v)}_${v.l.toUpperCase()}.webp`;
 /* stessa versione nell'altra lingua, per numero, set e rarità: serve se manca l'immagine */
-const GEM={};{const k={},c={};for(const v of V){const a=[v.l,v.set,v.n,v.r,v.va].join();c[a]=(c[a]||0)+1;v.k=[v.set,v.n,v.r,v.va,c[a]].join();if(!v.promo)k[v.l+v.k]=v}for(const v of V){const g=!v.promo&&k[(v.l=='jp'?'en':'jp')+v.k];if(g)GEM[v.id]=g}}
-const nome=v=>CARTE[v.n][v.l=='jp'?0:1]||CARTE[v.n][1]||CARTE[v.n][0];
-const tipo=v=>{const k=(v.img.match(/_([a-z]+)(\d+)$/)||[])[2];return({SP:'Speciale',TR:'Treasure'}[v.r]||{base:'Base',parallel:'Parallel',reprint:'Ristampa'}[v.va]||v.va)+(k&&v.va!='base'&&!/^(SP|TR)$/.test(v.r)?' '+k:'')+(v.promo?', promo':'')};
-const pic=(v,big)=>`<span class="pic"><span>${esc(v.n)}<br>${esc(tipo(v))}</span><img ${big?'':'loading="lazy"'} decoding="async" ${GEM[v.id]?`data-alt="${url(GEM[v.id])}" data-l="${GEM[v.id].l=='en'?'inglese':'giapponese'}"`:''} alt="${esc(nome(v))}" src="${url(v)}"></span>`;
+const GEM={};{const k={},c={};for(const v of V)if(v.g=='op'){const a=[v.l,v.set,v.n,v.r,v.va].join();c[a]=(c[a]||0)+1;v.k=[v.set,v.n,v.r,v.va,c[a]].join();if(!v.promo)k[v.l+v.k]=v}for(const v of V){const g=!v.promo&&k[(v.l=='jp'?'en':'jp')+v.k];if(g)GEM[v.id]=g}
+ const en=['GRA','FIR','WAT','LIG','PSY','FIG','DAR','MET'];for(const v of V)if(v.g=='pk'&&v.l=='jp'){const n=parseInt(v.n),i=en.indexOf(v.n),x=BY['pk:it:'+(v.set=='30K'?'30C_CC'+(n-135):i>=0?'MEE_'+('00'+(i+9)).slice(-3):v.img.startsWith('M6a_mew')?'30C_'+v.img.slice(-1):'')];if(x){GEM[v.id]=x;GEM[x.id]=v}}}
+const nome=v=>v.g=='pk'?v.it||v.jp:CARTE[v.n][v.l=='jp'?0:1]||CARTE[v.n][1]||CARTE[v.n][0];
+const tipo=v=>{if(v.g=='pk')return v.r;const k=(v.img.match(/_([a-z]+)(\d+)$/)||[])[2];return({SP:'Speciale',TR:'Treasure'}[v.r]||{base:'Base',parallel:'Parallel',reprint:'Ristampa'}[v.va]||v.va)+(k&&v.va!='base'&&!/^(SP|TR)$/.test(v.r)?' '+k:'')+(v.promo?', promo':'')};
+const pic=(v,big)=>`<span class="pic"><span>${esc(v.n)}<br>${esc(v.g=='pk'?nome(v):tipo(v))}</span>${v.promo?'':`<img ${big?'':'loading="lazy"'} decoding="async" ${GEM[v.id]?`data-alt="${url(GEM[v.id])}" data-l="${LNG[GEM[v.id].l].toLowerCase().replace(/o$/,'a')}"`:''} alt="${esc(nome(v))}" src="${url(v,big)}">`}</span>`;
 document.addEventListener('load',e=>{if(e.target.tagName=='IMG')e.target.previousElementSibling.hidden=true},true);
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const alt=i.dataset.alt;if(!alt){i.nextElementSibling?.remove();if(i.previousElementSibling)i.previousElementSibling.hidden=false;return i.remove()};delete i.dataset.alt;i.insertAdjacentHTML('afterend',`<small>Foto ${i.dataset.l}</small>`);i.src=alt},true);
 const qt=v=>S.own[v.id]||0;
-const card=(v,add)=>`<div class="card ${add&&!qt(v)?'no':''}" data-c="${v.id}"><button class="im" data-open="${v.id}" aria-label="${esc(v.n+' '+nome(v)+', '+tipo(v))}">${pic(v)}</button>${add?`<button class="add" data-add="${v.id}" aria-label="Aggiungi ${esc(v.n)}"><span>${qt(v)||'+'}</span></button>`:''}<div class="cap"><b>${esc(v.n)}</b><br>${esc(v.r+' · '+tipo(v))}</div></div>`;
+const card=(v,add)=>`<div class="card ${add&&!qt(v)?'no':''}" data-c="${v.id}"><button class="im" data-open="${v.id}" aria-label="${esc(v.n+' '+nome(v)+', '+tipo(v))}">${pic(v)}</button>${add?`<button class="add" data-add="${v.id}" aria-label="Aggiungi ${esc(v.n)}"><span>${qt(v)||'+'}</span></button>`:''}<div class="cap"><b>${esc(v.n)}</b><br>${esc(v.g=='pk'?nome(v):v.r+' · '+tipo(v))}</div></div>`;
 const pick=(o,cur,name)=>`<div class="pick">${o.map(([k,t])=>`<button data-${name}="${k}" aria-pressed="${k==cur}">${t}</button>`).join('')}</div>`;
-const lang=()=>pick([['jp','Giapponese'],['en','Inglese']],S.lang,'lang');
-const inSet=s=>V.filter(v=>v.set==s&&v.l==S.lang);
-const match=v=>{const k=q.trim().toLowerCase();return !k||[v.n,...CARTE[v.n].slice(0,2)].some(x=>x.toLowerCase().includes(k))};
+const lang=()=>pick([['jp','Giapponese'],pk()?['it','Italiano']:['en','Inglese']],L(),'lang');
+const inSet=s=>V.filter(v=>v.set==s&&v.l==L());
+const match=v=>{const k=q.trim().toLowerCase();return !k||(v.g=='pk'?[v.n,v.it,v.jp,v.r]:[v.n,...CARTE[v.n].slice(0,2)]).some(x=>x.toLowerCase().includes(k))};
 const search='<input type="search" id="q" placeholder="Cerca codice o nome" aria-label="Cerca codice o nome">';
-const NOMI={OP18:'The Dominance of God',OP17:'The World’s Strongest Warriors',OP16:'The Time of Battle'};
-const setBtn=s=>{const a=inSet(s),h=a.filter(qt).length;return `<button class="big" data-s="${s}" data-set="${s}"><b>${s}</b><span class="sub">${NOMI[s]||''}<br>${view=='collezione'?h+' possedute su '+a.length:a.length+' versioni'}</span>${view=='collezione'?`<div class="bar"><i style="width:${h/a.length*100}%"></i></div>`:''}</button>`};
+const NOMI={'30A':'Numerate, Mew RGB ed energie','30K':'Ristampe delle carte storiche',OP18:'The Dominance of God',EB05:'One Piece Heroines Edition vol.2',OP17:'The World’s Strongest Warriors',OP16:'The Time of Battle',OP15:'Adventure on Kami’s Island'};
+const setBtn=s=>{const a=inSet(s),h=a.filter(qt).length;return `<button class="big" data-s="${s}" data-set="${s}"><b>${TIT[s]||s}</b><span class="sub">${NOMI[s]||''}<br>${view=='collezione'?h+' possedute su '+a.length:a.length+(pk()?' carte':' versioni')}</span>${view=='collezione'?`<div class="bar"><i style="width:${h/a.length*100}%"></i></div>`:''}</button>`};
+const mie=()=>V.filter(v=>v.g==gioco&&qt(v));
 function grid(){const g=$('g');if(!g)return;let a;
- if(view=='tutte')a=V.filter(qt).sort((x,y)=>y.set.localeCompare(x.set)||x.l.localeCompare(y.l));else a=inSet(set);
+ if(view=='tutte')a=mie().sort((x,y)=>SETS.indexOf(x.set)-SETS.indexOf(y.set)||x.l.localeCompare(y.l));else a=inSet(set);
  if(view=='collezione'&&filt!='tutte')a=a.filter(v=>!!qt(v)==(filt=='mie'));
  a=a.filter(match);
- if(view=='tutte'){const t=V.reduce((s,v)=>s+qt(v),0);$('tot').textContent=`${V.filter(qt).length} carte diverse, ${t} copie in totale`}
- if(view=='tutte')g.innerHTML=a.map(v=>card(v,1).replace('</b><br>',` ${v.l=='jp'?'JP':'EN'}</b><br>`)).join('');else g.innerHTML=a.map(v=>card(v,view=='collezione')).join('');
+ if(view=='tutte'){const t=mie().reduce((s,v)=>s+qt(v),0);$('tot').textContent=`${mie().length} carte diverse, ${t} copie in totale`}
+ if(view=='tutte')g.innerHTML=a.map(v=>card(v,1).replace('</b><br>',` ${v.l.toUpperCase()}</b><br>`)).join('');else g.innerHTML=a.map(v=>card(v,view=='collezione')).join('');
  $('vuoto').hidden=a.length>0}
 const tema=(e,s)=>s?e.dataset.s=s:delete e.dataset.s;
-function draw(){stop();$('nav').hidden=view=='giochi';$('cambia').hidden=view=='giochi';$('tit').textContent=view=='giochi'?'TCG':'One Piece';const dentro=set&&(view=='consulta'||view=='collezione');tema(document.body,dentro?set:'');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--c').trim();
+function draw(){stop();$('nav').hidden=view=='giochi';$('cambia').hidden=view=='giochi';$('tit').textContent=view=='giochi'?'TCG':pk()?'Pokémon':'One Piece';const dentro=set&&(view=='consulta'||view=='collezione');tema(document.body,dentro?set:'');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--c').trim();
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  const vuoto='<p id="vuoto" hidden>Nessuna carta da mostrare.</p>';
- if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco><b>One Piece</b><span class="sub">${SETS.join(', ')}, giapponese e inglese</span></button><button class="big" disabled><b>Pokémon</b><span class="sub">In arrivo</span></button><footer><button id="agg" style="width:100%;margin-bottom:10px">Aggiorna versione</button><p id="aggm" role="status">Le carte salvate restano.</p><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18. Immagini: <a href="https://onepiece.limitlesstcg.com">Limitless TCG</a>, © Bandai e titolari. App personale, non ufficiale.</footer>`;
+ if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco="op"><b>One Piece</b><span class="sub">${GSET.op.join(', ')}, giapponese e inglese</span></button><button class="big on" data-gioco="pk"><b>Pokémon</b><span class="sub">30° Anniversario e 30° Classic, giapponese e italiano</span></button><footer><button id="agg" style="width:100%;margin-bottom:10px">Aggiorna versione</button><p id="aggm" role="status">Le carte salvate restano.</p><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18 ed EB05. Immagini: <a href="https://onepiece.limitlesstcg.com">Limitless TCG</a>; OP18 ed EB05 giapponesi: <a href="https://samuraiswordtokyo.com">Samurai Sword Tokyo</a> e <a href="https://www.fujicardshop.com">Fuji Card Shop</a>. Pokémon: dati <a href="https://github.com/tcgdex/cards-database">TCGdex</a> (MIT), immagini <a href="https://limitlesstcg.com">Limitless TCG</a>, Mew RGB giapponesi <a href="https://www.monzaptcg.com">MonzaPTCG</a>. © Bandai, Pokémon, Nintendo, Creatures, GAME FREAK e titolari. App personale, non ufficiale.</footer>`;
  else if(view=='scansiona')scanView();
  else if(view=='tutte'){m.innerHTML=`<h2>Tutte le mie carte</h2><p class="sub" id="tot"></p>${search}<div class="grid" id="g"></div>${vuoto}<footer><p>La collezione è salvata solo su questo dispositivo.</p><div class="row"><button id="exp">Salva copia</button><label class="btn">Ripristina copia<input type="file" id="imp" accept=".json,application/json"></label></div></footer>`;grid()}
- else if(!set)m.innerHTML=`<h2>${view=='consulta'?'Consulta i set':'La mia collezione'}</h2>${lang()}${SETS.map(setBtn).join('')}`;
- else{m.innerHTML=`<div class="top"><h2>${set}<span class="sub" style="display:block;font-weight:400">${NOMI[set]||''}</span></h2><button data-set="">Tutti i set</button></div>${lang()}${view=='collezione'?pick([['tutte','Tutte'],['mie','Possedute'],['no','Mancanti']],filt,'filt'):''}${search}<div class="grid" id="g"></div>${vuoto}`;grid()}
+ else if(!set)m.innerHTML=`<h2>${view=='consulta'?'Consulta i set':'La mia collezione'}</h2>${lang()}${GSET[gioco].map(setBtn).join('')}`;
+ else{m.innerHTML=`<div class="top"><h2>${TIT[set]||set}<span class="sub" style="display:block;font-weight:400">${NOMI[set]||''}</span></h2><button data-set="">Tutti i set</button></div>${lang()}${view=='collezione'?pick([['tutte','Tutte'],['mie','Possedute'],['no','Mancanti']],filt,'filt'):''}${search}<div class="grid" id="g"></div>${vuoto}`;grid()}
  if($('q'))$('q').value=q}
 function change(id,n){const x=Math.max(0,(S.own[id]||0)+n);x?S.own[id]=x:delete S.own[id];save();
  document.querySelectorAll(`[data-c="${id}"]`).forEach(c=>{const a=c.querySelector('.add span');if(a){a.textContent=x||'+';c.classList.toggle('no',!x)}});if($('n'))$('n').textContent=x}
-function sheet(v){tema(d,v.set);$('di').innerHTML=`<div class="top"><h2>${esc(nome(v))}</h2><button data-close>Chiudi</button></div><div class="hero">${pic(v,1)}</div><p style="text-align:center"><b>${esc(v.n)}</b> · ${esc(v.r)} · ${esc(tipo(v))} · ${v.l=='jp'?'Giapponese':'Inglese'}</p><div class="qty"><button data-q="-1" data-id="${v.id}" aria-label="Togli una copia">−</button><b id="n" aria-live="polite">${qt(v)}</b><button data-q="1" data-id="${v.id}" aria-label="Aggiungi una copia">+</button></div>`;if(!d.open)d.showModal();d.scrollTop=0}
+function sheet(v){tema(d,v.set);$('di').innerHTML=`<div class="top"><h2>${esc(nome(v))}</h2><button data-close>Chiudi</button></div><div class="hero">${pic(v,1)}</div><p style="text-align:center"><b>${esc(v.n)}</b> · ${v.g=='pk'?(v.it&&v.jp?esc(v.jp)+' · ':'')+(v.r?esc(v.r)+' · ':''):esc(v.r)+' · '+esc(tipo(v))+' · '}${LNG[v.l]}</p><div class="qty"><button data-q="-1" data-id="${v.id}" aria-label="Togli una copia">−</button><b id="n" aria-live="polite">${qt(v)}</b><button data-q="1" data-id="${v.id}" aria-label="Aggiungi una copia">+</button></div>`;if(!d.open)d.showModal();d.scrollTop=0}
 let code=null;
-function choose(n){code=n;tema(d,'');const a=V.filter(v=>v.n==n&&v.l==S.lang);$('di').innerHTML=`<div class="top"><h2>${esc(n)}</h2><button data-close>Chiudi</button></div>${lang()}<p>${a.length?'Tocca la versione che hai:':'Nessuna versione in questa lingua.'}</p><div class="grid">${a.map(v=>card(v)).join('')}</div>`;if(!d.open)d.showModal()}
+function choose(n){code=n;tema(d,'');const a=V.filter(v=>v.g==gioco&&v.n==n&&v.l==L());$('di').innerHTML=`<div class="top"><h2>${esc(n)}</h2><button data-close>Chiudi</button></div>${lang()}<p>${a.length?'Tocca la versione che hai:':'Nessuna versione in questa lingua.'}</p><div class="grid">${a.map(v=>card(v)).join('')}</div>`;if(!d.open)d.showModal()}
 /* cerca su GitHub la versione più recente e la ricarica saltando la memoria del browser */
 const piu=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++)if(a[i]!=b[i])return a[i]>b[i];return false};
 async function aggiorna(){const b=$('agg'),dì=t=>{if($('aggm'))$('aggm').textContent=t};b.disabled=true;dì('Controllo…');
@@ -101,31 +115,40 @@ async function aggiorna(){const b=$('agg'),dì=t=>{if($('aggm'))$('aggm').textCo
  b.disabled=false}
 /* lettura del codice */
 const fix=s=>s.replace(/[OQD]/g,'0').replace(/[IL|]/g,'1').replace(/Z/g,'2').replace(/S/g,'5').replace(/B/g,'8');
-function find(t){const r=/([O0Q]P|ST|EB|PRB)[-–—. ]?([0-9OQDILZSB|]{2})[-–—. ]{0,2}([0-9OQDILZSB|]{3})/g;let x,alt=null;t=t.toUpperCase();while(x=r.exec(t)){const n=x[1].replace(/^[0Q]/,'O')+fix(x[2])+'-'+fix(x[3]);if(CARTE[n])return n;alt=alt||n}return alt}
+const NUM={};for(const v of V)if(v.g=='pk'&&/^\d+\/\d+$/.test(v.n))NUM[v.n.split('/').map(Number).join('/')]=v;
+/* Pokémon: numero stampato, per esempio 136/103 o 4/102 */
+function findPk(t){t=t.toUpperCase();let alt=null;const c=V.find(v=>v.g=='pk'&&v.n.replace(' ','')==t.replace(/\s/g,''));if(c)return c.n;
+ for(const x of t.matchAll(/([0-9OQDILZSB|]{1,3})\s?\/\s?([0-9OQDILZSB|]{2,3})/g)){const a=fix(x[1]),b=fix(x[2]);for(let i=0;i<a.length;i++){const v=NUM[+a.slice(i)+'/'+ +b];if(v)return v.n}if(+b!=30&&/\d/.test(x[1])&&/\d\d/.test(x[2]))alt=alt||a+'/'+b}
+ for(const x of t.matchAll(/(?<!\d)([01]\d\d)[\/17I|L]{0,2}(103|128)(?!\d)/g)){const v=NUM[+x[1]+'/'+ +x[2]];if(v)return v.n}
+ return alt}
+const vale=n=>n&&(pk()?V.some(v=>v.g=='pk'&&v.n==n):!!CARTE[n]);
+function find(t){if(pk())return findPk(t);const r=/([O0Q]P|ST|EB|PRB)[-–—. ]?([0-9OQDILZSB|]{2})[-–—. ]{0,2}([0-9OQDILZSB|]{3})/g;let x,alt=null;t=t.toUpperCase();while(x=r.exec(t)){const n=x[1].replace(/^[0Q]/,'O')+fix(x[2])+'-'+fix(x[3]);if(CARTE[n])return n;alt=alt||n}return alt}
+const lingue=()=>document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==L()));
 const msg=s=>{if($('msg'))$('msg').textContent=s};
 function reader(){return ocr||(ocr=(async()=>{if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
- const w=await Tesseract.createWorker('eng',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'});await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-',tessedit_pageseg_mode:'11'});return w})().catch(e=>{ocr=null;throw e}))}
+ const w=await Tesseract.createWorker('eng',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'});await w.setParameters({tessedit_pageseg_mode:'11'});return w})().catch(e=>{ocr=null;throw e}))}
+const lettore=async()=>{const w=await reader();await w.setParameters({tessedit_char_whitelist:pk()?'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/':'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'});return w};
 function prep(src,x,y,w,h,W,inv){const c=document.createElement('canvas');c.width=W;c.height=Math.round(h*W/w);const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,x,y,w,h,0,0,c.width,c.height);const p=g.getImageData(0,0,c.width,c.height),a=p.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const k=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=k;if(k<lo)lo=k;if(k>hi)hi=k}const s=255/Math.max(1,hi-lo);for(let i=0;i<a.length;i+=4){let k=(a[i]-lo)*s;if(inv)k=255-k;a[i]=a[i+1]=a[i+2]=k}g.putImageData(p,0,0);return c}
-function got(n){if(CARTE[n]){stop();msg('Letto '+n+'. Pronto per un\'altra carta.');choose(n);return true}msg(n+': set non ancora presente');return false}
+function got(n){if(vale(n)){stop();if(pk()){const a=V.filter(v=>v.g=='pk'&&v.n==n);if(!a.some(v=>v.l==S.langpk)){S.langpk=a[0].l;save();lingue()}const b=a.filter(v=>v.l==S.langpk);if(b.length==1){msg('Letto '+n+'. Pronto per un\'altra carta.');sheet(b[0]);return true}}msg('Letto '+n+'. Pronto per un\'altra carta.');choose(n);return true}msg(n+': set non ancora presente');return false}
 function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;if($('go')){$('go').textContent='Avvia fotocamera';$('cam').hidden=true}}
-function scanView(){m.innerHTML=`<h2>Scansiona una carta</h2>${lang()}<div class="cam" id="cam" hidden><video id="vid" playsinline muted autoplay></video><div class="box"></div></div><p id="msg" role="status">Metti nel riquadro il codice in basso a destra, per esempio OP17-001.</p><div class="row"><button class="main" id="go">Avvia fotocamera</button><label class="btn">Usa una foto<input type="file" id="foto" accept="image/*"></label></div><form id="man" class="row" style="margin-top:20px"><input type="search" id="cod" aria-label="Codice a mano" placeholder="Codice a mano: OP17-001" autocapitalize="characters" autocomplete="off" style="margin:0;flex:2 1 200px"><button style="flex:1 1 90px">Cerca</button></form>`}
+function scanView(){m.innerHTML=`<h2>Scansiona una carta</h2>${lang()}<div class="cam" id="cam" hidden><video id="vid" playsinline muted autoplay></video><div class="box"></div></div><p id="msg" role="status">${pk()?'Metti nel riquadro il numero in basso, per esempio 136/103. Energie e Mew RGB si aggiungono dalla Collezione.':'Metti nel riquadro il codice in basso a destra, per esempio OP17-001.'}</p><div class="row"><button class="main" id="go">Avvia fotocamera</button><label class="btn">Usa una foto<input type="file" id="foto" accept="image/*"></label></div><form id="man" class="row" style="margin-top:20px"><input type="search" id="cod" aria-label="Codice a mano" placeholder="${pk()?'Numero a mano: 136/103':'Codice a mano: OP17-001'}" autocapitalize="characters" autocomplete="off" style="margin:0;flex:2 1 200px"><button style="flex:1 1 90px">Cerca</button></form>`}
 async function cam(){if(stream)return stop();const id=++run;msg('Apro la fotocamera…');
  try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});if(id!=run)return s.getTracks().forEach(t=>t.stop());stream=s}catch{return msg('Fotocamera non disponibile. Controlla il permesso o usa una foto.')}
  $('cam').hidden=false;$('go').textContent='Ferma';const v=$('vid');v.srcObject=stream;await v.play().catch(()=>{});
  const t=stream.getVideoTracks()[0],z=t.getCapabilities?.().zoom;if(z&&z.max>=2)t.applyConstraints({advanced:[{zoom:2}]}).catch(()=>{});
- msg('Preparo la lettura…');let w;try{w=await reader()}catch{if(id==run)msg('Lettore non scaricato: serve la connessione.');return}
+ msg('Preparo la lettura…');let w;try{w=await lettore()}catch{if(id==run)msg('Lettore non scaricato: serve la connessione.');return}
  if(id==run)msg('Inquadra il codice. Tieni fermo il telefono.');let giro=0;
  while(id==run){if(v.videoWidth){const r=v.getBoundingClientRect(),k=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),vicino=giro%4>1,inv=giro%2==1,bw=r.width*(vicino?.55:.96)/k,bh=r.height*(vicino?.11:.17)/k;
   const c=prep(v,(v.videoWidth-bw)/2,(v.videoHeight-bh)/2,bw,bh,1200,inv);giro++;
   try{const n=find((await w.recognize(c)).data.text);if(id!=run)return;if(n&&got(n))return}catch{}}
   await new Promise(r=>setTimeout(r,150))}}
-async function foto(f){stop();const id=run,u=URL.createObjectURL(f);msg('Leggo la foto…');try{const i=new Image;i.src=u;await i.decode();const w=await reader(),W=i.naturalWidth,H=i.naturalHeight;let alt=null;
- for(const [x,y,ww,hh] of [[.45,.7,.55,.3],[0,.5,1,.5],[0,0,1,1]])for(const inv of[true,false]){const n=find((await w.recognize(prep(i,W*x,H*y,W*ww,H*hh,Math.min(2400,Math.max(1400,W*ww)),inv))).data.text);if(id!=run)return;if(CARTE[n])return got(n);alt=alt||n}
+async function foto(f){stop();const id=run,u=URL.createObjectURL(f);msg('Leggo la foto…');try{const i=new Image;i.src=u;await i.decode();const w=await lettore(),W=i.naturalWidth,H=i.naturalHeight;let alt=null;
+ for(const [x,y,ww,hh] of pk()?[[0,.85,.5,.15],[.5,.85,.5,.15],[0,.72,.5,.15],[.5,.72,.5,.15],[0,.7,.55,.3],[.45,.7,.55,.3],[0,.5,1,.5],[0,0,1,1]]:[[.45,.7,.55,.3],[0,.5,1,.5],[0,0,1,1]])for(const inv of[true,false]){const n=find((await w.recognize(prep(i,W*x,H*y,W*ww,H*hh,Math.min(2400,Math.max(1400,W*ww)),inv))).data.text);if(id!=run)return;if(vale(n))return got(n);alt=alt||n}
  msg(alt?alt+': set non ancora presente':'Codice non letto. Riprova più da vicino o scrivilo a mano.')}catch{if(id==run)msg('Foto non leggibile o connessione assente.')}finally{URL.revokeObjectURL(u)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target==d)d.close();return}const D=b.dataset;
- if(b.id=='agg')aggiorna();else if(b.id=='cambia'){view='giochi';draw()}else if('gioco'in D){view='consulta';set=null;draw()}
+ if(b.id=='agg')aggiorna();else if(b.id=='cambia'){view='giochi';draw()}else if('gioco'in D){gioco=D.gioco;filt='tutte';q='';view='consulta';set=null;draw()}
  else if(D.v){view=D.v;set=null;q='';draw();scrollTo(0,0)}else if('set'in D){set=D.set||null;q='';draw();scrollTo(0,0)}
- else if(D.lang){S.lang=D.lang;save();if(d.open){choose(code);document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang))}else if(view=='scansiona')document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang));else draw()}
+ else if(D.lang){S[pk()?'langpk':'lang']=D.lang;save();if(d.open){choose(code);lingue()}else if(view=='scansiona')lingue();else draw()}
  else if(D.filt){filt=D.filt;draw()}else if(D.open)sheet(BY[D.open]);else if(D.add){change(D.add,1);toast(BY[D.add].n+' aggiunta')}
  else if(D.q)change(D.id,+D.q);else if('close'in D)d.close();else if(b.id=='go')cam();
  else if(b.id=='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,...S},null,1)],{type:'application/json'}));a.download='tcg-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}});
