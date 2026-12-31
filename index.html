@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Le mie carte</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Le mie carte">
+<title>TCG</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TCG">
 <meta name="theme-color" content="#ffffff">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#17171a;--sub:#5f5f68;--soft:#f1f1f4;--line:#e3e3e8;--c:#fff;--on:#17171a;--act:#17171a;--acton:#fff;--go:#17171a}
@@ -23,7 +23,7 @@ main{padding:16px;max-width:900px;margin:auto}h2{font-size:22px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}
 .card{position:relative}.card>.im{display:block;width:100%;padding:0;background:none;border-radius:7px;min-height:0}
 .pic{display:grid;place-items:center;aspect-ratio:600/838;border-radius:7px;background:var(--soft);overflow:hidden;font-size:13px;text-align:center;position:relative}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.no .pic img{filter:grayscale(1);opacity:.38}.cap{font-size:13px;margin-top:4px;line-height:1.25}
+.pic small{position:absolute;left:0;right:0;bottom:0;background:#fffffff0;color:#17171a;font-size:12px;line-height:1.5;padding:1px 2px}.no .pic img{filter:grayscale(1);opacity:.38}.cap{font-size:13px;margin-top:4px;line-height:1.25}
 .add{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;background:none;display:grid;place-items:center}.add span{background:var(--act);color:var(--acton);border:2px solid #fff;border-radius:16px;min-width:32px;height:32px;line-height:28px;font-weight:700}
 input[type=search]{width:100%;background:var(--soft);padding:0 14px;margin-bottom:12px;font-size:16px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:2}nav button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:13px;color:var(--sub);min-height:64px}nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}nav [aria-current=page]{color:var(--go);font-weight:700}
@@ -35,7 +35,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-heig
 #toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;text-align:center;z-index:3}
 footer{margin-top:28px;font-size:13px;color:var(--sub)}footer a{color:inherit}
 </style></head><body>
-<header><h1 id="tit">Le mie carte</h1><button id="cambia">Giochi</button></header>
+<header><h1 id="tit">TCG</h1><button id="cambia">Giochi</button></header>
 <main id="m"></main>
 <nav id="nav" aria-label="Sezioni">
 <button data-v="consulta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="16" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v14"/></svg>Consulta</button>
@@ -45,7 +45,7 @@ footer{margin-top:28px;font-size:13px;color:var(--sub)}footer a{color:inherit}
 <dialog id="d" aria-label="Carta"><div class="in" id="di"></div></dialog><div id="toast" role="status" hidden></div>
 <script src="carte.js"></script>
 <script>{
-const VERSIONE='0.2.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
+const VERSIONE='0.2.2',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=VERSIONI.map(([l,set,n,img,va,r,promo])=>({id:'op:'+l+':'+img,l,set,n,img,va,r,promo})),BY=Object.fromEntries(V.map(v=>[v.id,v]));
 const SETS=[...new Set(V.map(v=>v.set))].sort().reverse();
@@ -53,12 +53,14 @@ let S={own:{},lang:'jp'};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&
 let view='giochi',set=null,filt='tutte',q='',stream=null,run=0,ocr=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('Salvataggio non riuscito')}};
 let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2500)};
-const url=v=>`https://${v.l=='jp'?'www':'en'}.onepiece-cardgame.com/images/cardlist/card/${v.img}.png`;
+const url=v=>`https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/${v.n.split('-')[0]}/${v.img}_${v.l.toUpperCase()}.webp`;
+/* stessa versione nell'altra lingua, per numero, set e rarità: serve se manca l'immagine */
+const GEM={};{const k={},c={};for(const v of V){const a=[v.l,v.set,v.n,v.r,v.va].join();c[a]=(c[a]||0)+1;v.k=[v.set,v.n,v.r,v.va,c[a]].join();if(!v.promo)k[v.l+v.k]=v}for(const v of V){const g=!v.promo&&k[(v.l=='jp'?'en':'jp')+v.k];if(g)GEM[v.id]=g}}
 const nome=v=>CARTE[v.n][v.l=='jp'?0:1]||CARTE[v.n][1]||CARTE[v.n][0];
 const tipo=v=>{const k=(v.img.match(/_([a-z]+)(\d+)$/)||[])[2];return({SP:'Speciale',TR:'Treasure'}[v.r]||{base:'Base',parallel:'Parallel',reprint:'Ristampa'}[v.va]||v.va)+(k&&v.va!='base'&&!/^(SP|TR)$/.test(v.r)?' '+k:'')+(v.promo?', promo':'')};
-const pic=(v,big)=>`<span class="pic"><span>${esc(v.n)}<br>${esc(tipo(v))}</span><img ${big?'':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" alt="${esc(nome(v))}" src="${url(v)}"></span>`;
+const pic=(v,big)=>`<span class="pic"><span>${esc(v.n)}<br>${esc(tipo(v))}</span><img ${big?'':'loading="lazy"'} decoding="async" ${GEM[v.id]?`data-alt="${url(GEM[v.id])}" data-l="${GEM[v.id].l=='en'?'inglese':'giapponese'}"`:''} alt="${esc(nome(v))}" src="${url(v)}"></span>`;
 document.addEventListener('load',e=>{if(e.target.tagName=='IMG')e.target.previousElementSibling.hidden=true},true);
-document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const alt=i.dataset.alt;if(!alt){i.nextElementSibling?.remove();if(i.previousElementSibling)i.previousElementSibling.hidden=false;return i.remove()};delete i.dataset.alt;i.insertAdjacentHTML('afterend',`<small>Foto ${i.dataset.l}</small>`);i.src=alt},true);
 const qt=v=>S.own[v.id]||0;
 const card=(v,add)=>`<div class="card ${add&&!qt(v)?'no':''}" data-c="${v.id}"><button class="im" data-open="${v.id}" aria-label="${esc(v.n+' '+nome(v)+', '+tipo(v))}">${pic(v)}</button>${add?`<button class="add" data-add="${v.id}" aria-label="Aggiungi ${esc(v.n)}"><span>${qt(v)||'+'}</span></button>`:''}<div class="cap"><b>${esc(v.n)}</b><br>${esc(v.r+' · '+tipo(v))}</div></div>`;
 const pick=(o,cur,name)=>`<div class="pick">${o.map(([k,t])=>`<button data-${name}="${k}" aria-pressed="${k==cur}">${t}</button>`).join('')}</div>`;
@@ -76,10 +78,10 @@ function grid(){const g=$('g');if(!g)return;let a;
  if(view=='tutte')g.innerHTML=a.map(v=>card(v,1).replace('</b><br>',` ${v.l=='jp'?'JP':'EN'}</b><br>`)).join('');else g.innerHTML=a.map(v=>card(v,view=='collezione')).join('');
  $('vuoto').hidden=a.length>0}
 const tema=(e,s)=>s?e.dataset.s=s:delete e.dataset.s;
-function draw(){stop();$('nav').hidden=view=='giochi';$('cambia').hidden=view=='giochi';$('tit').textContent=view=='giochi'?'Le mie carte':'One Piece';const dentro=set&&(view=='consulta'||view=='collezione');tema(document.body,dentro?set:'');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--c').trim();
+function draw(){stop();$('nav').hidden=view=='giochi';$('cambia').hidden=view=='giochi';$('tit').textContent=view=='giochi'?'TCG':'One Piece';const dentro=set&&(view=='consulta'||view=='collezione');tema(document.body,dentro?set:'');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--c').trim();
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  const vuoto='<p id="vuoto" hidden>Nessuna carta da mostrare.</p>';
- if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco><b>One Piece</b><span class="sub">${SETS.join(', ')}, giapponese e inglese</span></button><button class="big" disabled><b>Pokémon</b><span class="sub">In arrivo</span></button><footer><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18. Immagini dal sito ufficiale Bandai. App personale, non ufficiale.</footer>`;
+ if(view=='giochi')m.innerHTML=`<h2>Scegli il gioco</h2><button class="big on" data-gioco><b>One Piece</b><span class="sub">${SETS.join(', ')}, giapponese e inglese</span></button><button class="big" disabled><b>Pokémon</b><span class="sub">In arrivo</span></button><footer><b>Versione ${VERSIONE}</b>. Dati: <a href="https://github.com/hotavocado/koala-kollect-data">Koala Kollect</a>, CC BY 4.0, ed elenco ufficiale per OP18. Immagini: <a href="https://onepiece.limitlesstcg.com">Limitless TCG</a>, © Bandai e titolari. App personale, non ufficiale.</footer>`;
  else if(view=='scansiona')scanView();
  else if(view=='tutte'){m.innerHTML=`<h2>Tutte le mie carte</h2><p class="sub" id="tot"></p>${search}<div class="grid" id="g"></div>${vuoto}<footer><p>La collezione è salvata solo su questo dispositivo.</p><div class="row"><button id="exp">Salva copia</button><label class="btn">Ripristina copia<input type="file" id="imp" accept=".json,application/json"></label></div></footer>`;grid()}
  else if(!set)m.innerHTML=`<h2>${view=='consulta'?'Consulta i set':'La mia collezione'}</h2>${lang()}${SETS.map(setBtn).join('')}`;
@@ -119,7 +121,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(D.lang){S.lang=D.lang;save();if(d.open){choose(code);document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang))}else if(view=='scansiona')document.querySelectorAll('main [data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang==S.lang));else draw()}
  else if(D.filt){filt=D.filt;draw()}else if(D.open)sheet(BY[D.open]);else if(D.add){change(D.add,1);toast(BY[D.add].n+' aggiunta')}
  else if(D.q)change(D.id,+D.q);else if('close'in D)d.close();else if(b.id=='go')cam();
- else if(b.id=='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,...S},null,1)],{type:'application/json'}));a.download='le-mie-carte-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}});
+ else if(b.id=='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,...S},null,1)],{type:'application/json'}));a.download='tcg-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}});
 d.addEventListener('close',()=>{if(view=='collezione'&&!set)draw();else grid()});
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;grid()}});
 document.addEventListener('submit',e=>{e.preventDefault();const n=find($('cod').value);n?got(n):msg('Codice non valido.')});
