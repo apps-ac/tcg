@@ -1,5 +1,5 @@
 # TCG
-Versione 0.30.0
+Versione 0.31.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -80,3 +80,4 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - `abbina()`: stesso numero, stesso totale, stesso Pokemon; se restano dubbi sceglie l'utente, scelta salvata in `S.ct` (entra nella copia).
 - Filtro: CT Zero, venditori PRO, Near Mint o Mint, lingua della carta; fuori gradate, firmate, alterate e reverse.
 - Dalla 0.30.0: tasto "€" dentro un set (`S.eu`), una richiesta per set (`prezziSet`), risultato valido 12 ore; "Da comprare" legge carta per carta (`prezziLista`) e somma una copia per carta. Nei totali contano solo le carte con prezzo.
+- Dalla 0.31.0: valore in "Tutte le mie carte" (gioco aperto, copie doppie comprese) e nell'album (solo possedute). `pagina()` dice quali carte sommare, `prezziV()` le legge: oltre 4 carte dello stesso set con una richiesta sola, altrimenti una alla volta.
