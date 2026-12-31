@@ -1,5 +1,5 @@
 # TCG
-Versione 0.23.0
+Versione 0.24.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -31,6 +31,9 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Era Scarlatto e Violetto in italiano: WHT, BLK, DRI, JTG, PRE, SSP, SCR, SFA, TWM, TEF, PAF, PAR, MEW (151), OBF, PAL, SVI, promo SVP, energie SVE. Escluso My First Battle: in TCGdex quasi senza nomi italiani.
 - Lo stesso numero può esistere in più set o lingue (per esempio 001/103 o 18/132): la scansione mostra le carte tra cui scegliere.
 - Colori dei set Pokémon (tranne il 30°) scelti in base al tema, non presi dalla confezione. Reverse holo e promo non incluse.
+
+- Immagini delle ere in `ERE`: `carte` (ventaglio nell'elenco), `striscia` e `y` (illustrazione in testa all'era). Una nuova era le richiede tutte.
+
 
 ## Copertina e menu
 - `#cop`: vetrina mostrata a ogni apertura, un tocco ovunque entra. Disegni originali in CSS e SVG.
