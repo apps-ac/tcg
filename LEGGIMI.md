@@ -1,5 +1,5 @@
 # TCG
-Versione 0.40.0
+Versione 0.41.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -122,5 +122,6 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Senza dati: serie giapponesi neo, VS, web, e-Card, ADV2-5, PCG1-9, quasi tutte le energie base, molte segrete di Spada e Scudo e Sole e Luna giapponesi.
 - Ricerca dall'inizio di ogni parola: "egawa" trova Akira Egawa, non Hasegawa. Funzioni `dis...` in `index.html`, pagina `dis`, stato `ds`.
 - Nuovo set: aggiungere anche qui i disegnatori.
-- One Piece: solo i disegnatori scelti, in `DISO` (per ora AKIRA EGAWA). Limitless non pubblica regole sul riuso: non copiare tutto l'elenco senza il loro permesso. Per aggiungerne uno: cercare `!artist:nome_cognome` su onepiece.limitlesstcg.com, riportare numero e versione (`?v=1` = `_p1`), confrontare il conteggio, e aggiungere il nome in fondo a `DISN` se manca.
-- L'abbinamento passa da `lim()`. Escluse le carte con foto indicativa (ST21-015). Negli altri casi la carta aperta ha il link alla sua pagina su Limitless (`disLim`).
+- One Piece (0.41.0): `DISO` da opjson (GitHub ArthurG-data/opjson, CC BY 4.0, va citato), che riprende Limitless. Abbinamento per id Bandai e lingua, uguali agli id dell'app. Vuoti: ST01-ST05, molte promo giapponesi, parte di EB02, PRB01 e PRB02; lì la carta aperta ha il link a Limitless (`disLim`). Per i nuovi set: riscaricare opjson.
+- Un nome One Piece si unisce a quello Pokémon solo se è identico o se coincidono almeno due parole.
+- Prezzi nella pagina di un disegnatore (`ds.e`, `ds.o`): si leggono solo le carte mostrate (`listaD`, 120 alla volta) con `prezziV()`. "Ferma" / "Riprendi" = `disF`. L'ordine per prezzo si aggiorna a fine lettura.
