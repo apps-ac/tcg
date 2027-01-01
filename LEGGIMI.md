@@ -1,5 +1,5 @@
 # TCG
-Versione 0.35.0
+Versione 0.36.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -101,3 +101,6 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - "Cerca un set" in Consulta e Collezione (`listaSet`); per Pokémon cerca in tutte le ere.
 - Scansiona: ultime 6 carte aggiunte (`S.ult`), con "Togli 1".
 - Carte One Piece giapponesi: nome in lettere latine sotto quello giapponese (`latino`).
+
+## Zoom
+- Carta aperta: due dita o doppio tocco sulla foto (`zApri`, `zFerma`, `zChiudi`), fino a 6 volte. È una copia della foto sopra la scheda (`#zm`).
