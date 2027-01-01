@@ -1,5 +1,5 @@
 # TCG
-Versione 0.34.0
+Versione 0.35.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -92,3 +92,12 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Album One Piece
 - `S.albop`: nome e `id`, le carte nell'ordine delle tasche. Separati dagli album Pokémon (`S.album`), che non cambiano. Entrano in "Salva copia" e nelle foto per l'uso offline.
 - Funzioni `op...` in `index.html`: elenco, pagina, aggiunta con ricerca e filtri, sposta, togli.
+
+## Binder
+- Ogni album ha `b`: `c` colore (`BCOL`), `t` tasche per pagina (4, 9, 12: `BTAS`), `k` carta in copertina (se manca, la prima). Senza `b`: nero, 9 tasche.
+
+## Ricerche e comandi
+- Collezione dentro un set: lingua, aggiungi tutte e togli stanno in "⋯" (`setOpz`).
+- "Cerca un set" in Consulta e Collezione (`listaSet`); per Pokémon cerca in tutte le ere.
+- Scansiona: ultime 6 carte aggiunte (`S.ult`), con "Togli 1".
+- Carte One Piece giapponesi: nome in lettere latine sotto quello giapponese (`latino`).
