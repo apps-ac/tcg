@@ -1,5 +1,5 @@
 # TCG
-Versione 0.31.0
+Versione 0.33.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -81,3 +81,10 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Filtro: CT Zero, venditori PRO, Near Mint o Mint, lingua della carta; fuori gradate, firmate, alterate e reverse.
 - Dalla 0.30.0: tasto "€" dentro un set (`S.eu`), una richiesta per set (`prezziSet`), risultato valido 12 ore; "Da comprare" legge carta per carta (`prezziLista`) e somma una copia per carta. Nei totali contano solo le carte con prezzo.
 - Dalla 0.31.0: valore in "Tutte le mie carte" (gioco aperto, copie doppie comprese) e nell'album (solo possedute). `pagina()` dice quali carte sommare, `prezziV()` le legge: oltre 4 carte dello stesso set con una richiesta sola, altrimenti una alla volta.
+- Dalla 0.32.0: su CardTrader le Classic (30° e Gran Festa) e altre carte hanno il numero con la sigla del set di origine ("BRS 123", "BS 002") oppure solo nella versione ("... | 123/172"): `kCT()` e `numeri()` leggono entrambe. I numeri italiani delle Classic (4/102, 123/172...) sono quelli stampati: corretti.
+
+## Navigazione e pagine iniziali
+- Barra in alto fissa. `pila`: pagine lasciate, con posizione e filtri; `segna()` la aggiorna dopo ogni tocco, `indietro()` torna alla precedente. La cronologia del browser la segue, per il gesto dal bordo.
+- Copertina e riquadri dei giochi: `COP` (Luffy ST21-014 giapponese, Mega Charizard X-ex 125/094, Mew-ex 232/091). Foto di Luffy da SNKRDUNK, riserva Jumpichiban.
+- "Le mie carte" dalla pagina iniziale: i due giochi insieme (`tc`).
+- Album: una miniatura per pagina, quadratini pieni = carte possedute. Modifica ed Elimina nel tasto "⋯".
