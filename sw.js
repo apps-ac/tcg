@@ -1,6 +1,15 @@
-const CACHE='libreria-2.4.1';
-const FILE=['./','index.html','app.js','libri.js','altro.js','jost.woff2','manifest.webmanifest','icona-180.png','icona-512.png','lettore/zxing.js','lettore/zxing_reader.wasm'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILE.map(f=>new Request(f,{cache:'reload'})))))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('libreria-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
- e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))});
+/* TCG senza internet. L'app salva da sola file e foto (vedi "senza internet" in index.html); qui si leggono e basta. */
+const FILE='tcg-file',FOTO='tcg-foto',MINI='https://raw.githubusercontent.com/PokeAPI/';
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+const prendi=(nome,r)=>caches.open(nome).then(c=>c.match(r,{ignoreVary:true}));
+/* pagina: prima la rete; se manca o tarda più di 3 secondi, quella salvata */
+async function pagina(r){const mia=await prendi(FILE,'index.html'),rete=fetch(r);if(!mia)return rete;
+  if(new URL(r.url).searchParams.has('v'))return rete.catch(()=>mia);
+  return Promise.race([rete.then(x=>x.ok?x:mia).catch(()=>mia),new Promise(ok=>setTimeout(ok,3000,mia))])}
+async function mini(r){const c=await prendi(FOTO,r.url);if(c)return c;const x=await fetch(r.url,{mode:'cors',credentials:'omit'});if(x.ok){const y=x.clone();caches.open(FOTO).then(k=>k.put(r.url,y)).catch(()=>{})}return x}
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET')return;const u=new URL(r.url);
+  if(u.origin==location.origin){
+    if(r.mode=='navigate')e.respondWith(pagina(r));
+    else if(/\.(js|png)$/.test(u.pathname)&&r.cache!='reload'&&r.cache!='no-store')e.respondWith(prendi(FILE,r).then(x=>x||fetch(r)));
+  }else if(r.destination=='image')e.respondWith(r.url.startsWith(MINI)?mini(r):prendi(FOTO,r.url).then(x=>x||fetch(r)))});
