@@ -1,9 +1,9 @@
 # TCG
-Versione 0.49.0
+Versione 0.49.2
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
-- `index.html`: app. La versione è in `VERSIONE` e va cambiata anche in `carte.js?v=`: serve al pulsante "Aggiorna versione"; i colori dei set sono in cima agli stili (`data-s`).
+- `index.html`: pagina, stili e siti permessi; `app.js`: codice. La versione è in `VERSIONE` (`app.js`) e va cambiata anche nel commento in cima a `index.html` e in ogni `?v=`: serve al pulsante "Aggiorna versione"; i colori dei set sono in cima agli stili (`data-s`).
 - `carte.js`: carte e versioni di OP18, EB05, OP17, OP16, OP15, EB04 (solo JP), OP14, EB03, OP13, PRB02, OP12, OP11, EB02, OP10, OP09, OP08, PRB01, OP07, EB01, OP06, OP05, OP04, OP03, OP02, OP01.
 - La collezione è salvata nel telefono, chiave `le-mie-carte-v1`: non cambiarla. Le voci sono `op:lingua:immagine`.
 - Foto giapponesi di OP18 ed EB05: Samurai Sword Tokyo (base) e Fuji Card Shop (varianti, `FOTO_JP` in `carte.js`).
@@ -170,3 +170,15 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Lettura del testo: in "Se..., fai A. Poi B" la condizione vale anche per B.
 - Il computer sceglie con un punteggio (`val`, `vk`): semplice, non guarda i turni dopo.
 - `impara.js`: legge i testi dei nuovi set e prepara `FX`. Non fa parte dell'app.
+
+## Dati al sicuro (0.49.1)
+- `pulisci` controlla i dati letti dalla memoria e dalle copie, `pDk` quelli di Limitless: passano solo codici (`codOk`), numeri e testi. Un campo nuovo in `S.album`, `S.albop`, `S.deck` o `S.mazzi` scritto in pagina va controllato lì o passato da `esc`.
+- Dati salvati illeggibili (`rotti`): l'app avvisa e non salva finché non si sceglie. Il testo rovinato finisce in `le-mie-carte-v1-rovinati`.
+- `save()` dice se ha salvato; con la memoria piena i messaggi diventano "Non salvato".
+- Due schede aperte: `rileggi` prende i dati salvati dall'altra.
+- "Annulla" dopo "Aggiungi tutte" rimette anche le carte che c'erano già, con le loro copie.
+
+## Codice separato e siti permessi (0.49.2)
+- Il codice è in `app.js`; dove le note sopra dicono `index.html` per una funzione o una costante, ora è lì.
+- `index.html` ha una Content-Security-Policy: gira solo codice del repo (niente script nella pagina né `onclick`) e si contattano solo i siti elencati. Una foto da un sito nuovo va aggiunta in `img-src` e `connect-src`, altrimenti non si vede.
+- Lettore dei codici nel repo, Tesseract.js 5.1.1 (Apache 2.0): `tesseract.min.js`, `worker.min.js`, `tesseract-core-simd-lstm.wasm.js` (telefoni recenti), `tesseract-core-lstm.wasm.js` (gli altri), `eng.traineddata.gz`. Si scarica alla prima scansione e resta in Cache Storage `tcg-lettore-5.1.1`. Cambiando versione, cambiare il nome in `sw.js`.
