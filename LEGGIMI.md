@@ -1,5 +1,5 @@
 # TCG
-Versione 0.33.0
+Versione 0.34.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -88,3 +88,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Copertina e riquadri dei giochi: `COP` (Luffy ST21-014 giapponese, Mega Charizard X-ex 125/094, Mew-ex 232/091). Foto di Luffy da SNKRDUNK, riserva Jumpichiban.
 - "Le mie carte" dalla pagina iniziale: i due giochi insieme (`tc`).
 - Album: una miniatura per pagina, quadratini pieni = carte possedute. Modifica ed Elimina nel tasto "⋯".
+
+## Album One Piece
+- `S.albop`: nome e `id`, le carte nell'ordine delle tasche. Separati dagli album Pokémon (`S.album`), che non cambiano. Entrano in "Salva copia" e nelle foto per l'uso offline.
+- Funzioni `op...` in `index.html`: elenco, pagina, aggiunta con ricerca e filtri, sposta, togli.
