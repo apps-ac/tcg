@@ -1,5 +1,5 @@
 # TCG
-Versione 0.36.0
+Versione 0.37.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -104,3 +104,12 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 
 ## Zoom
 - Carta aperta: due dita o doppio tocco sulla foto (`zApri`, `zFerma`, `zChiudi`), fino a 6 volte. È una copia della foto sopra la scheda (`#zm`).
+
+## Deck dei tornei
+- Dati dall'API pubblica di Limitless (`play.limitlesstcg.com/api`, nessuna chiave): tornei One Piece degli ultimi 30 giorni con almeno 16 giocatori. Si rileggono dopo 3 ore o con "Aggiorna". Copia in Cache Storage `tcg-deck`.
+- Le liste complete restano nell'API pochi giorni: l'app tiene quelle dei primi 16 che ha letto.
+- "I miei": liste salvate in `S.deck`, comprese in "Salva copia". Funzioni `dk...` in `index.html`.
+
+## Mazzi ST
+- ST01-ST36 in giapponese e inglese da Koala Kollect; ST37 e ST38 solo in inglese, dall'elenco di Limitless (1 gennaio 2027).
+- Le ristampe dentro i mazzi usano la foto della carta base; `LIMST` per i leader con numero diverso su Limitless.
