@@ -1,5 +1,5 @@
 # TCG
-Versione 0.37.0
+Versione 0.40.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -82,6 +82,8 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Dalla 0.30.0: tasto "€" dentro un set (`S.eu`), una richiesta per set (`prezziSet`), risultato valido 12 ore; "Da comprare" legge carta per carta (`prezziLista`) e somma una copia per carta. Nei totali contano solo le carte con prezzo.
 - Dalla 0.31.0: valore in "Tutte le mie carte" (gioco aperto, copie doppie comprese) e nell'album (solo possedute). `pagina()` dice quali carte sommare, `prezziV()` le legge: oltre 4 carte dello stesso set con una richiesta sola, altrimenti una alla volta.
 - Dalla 0.32.0: su CardTrader le Classic (30° e Gran Festa) e altre carte hanno il numero con la sigla del set di origine ("BRS 123", "BS 002") oppure solo nella versione ("... | 123/172"): `kCT()` e `numeri()` leggono entrambe. I numeri italiani delle Classic (4/102, 123/172...) sono quelli stampati: corretti.
+- Dalla 0.38.0: variazione di prezzo in "Da comprare" e nella carta aperta (`delta`), calcolata da `metti()`: in `P` `v` = ultimo prezzo diverso, `d` = invariato da, `u` = ultimo prezzo noto se ora non ci sono copie. Se il nuovo prezzo è uguale resta l'ultima variazione vera. Cambiando scheda CardTrader si riparte da zero.
+- "Aggiorna prezzi" (`rif` = carte da rileggere anche se lette da meno di 12 ore) segue il filtro Tutte / One Piece / Pokémon; "Aggiorna prezzo" nella carta aperta.
 
 ## Navigazione e pagine iniziali
 - Barra in alto fissa. `pila`: pagine lasciate, con posizione e filtri; `segna()` la aggiorna dopo ogni tocco, `indietro()` torna alla precedente. La cronologia del browser la segue, per il gesto dal bordo.
@@ -113,3 +115,12 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Mazzi ST
 - ST01-ST36 in giapponese e inglese da Koala Kollect; ST37 e ST38 solo in inglese, dall'elenco di Limitless (1 gennaio 2027).
 - Le ristampe dentro i mazzi usano la foto della carta base; `LIMST` per i leader con numero diverso su Limitless.
+
+## Disegnatori (Pokémon dalla 0.39.0, One Piece dalla 0.40.0)
+- `disegnatori.js` (da caricare accanto a `index.html`): `DISN` nomi, `DISC` disegnatore di ogni carta per lingua e cartella. Si legge alla prima richiesta (`disLeggi`). Se il file manca, l'app funziona e la sezione non compare.
+- Dati: TCGdex e PTCG-database (MIT). Carta abbinata solo se coincidono set, numero e nome; il nome manca dove le fonti non lo danno o sono in contrasto ("Disegnatore non indicato").
+- Senza dati: serie giapponesi neo, VS, web, e-Card, ADV2-5, PCG1-9, quasi tutte le energie base, molte segrete di Spada e Scudo e Sole e Luna giapponesi.
+- Ricerca dall'inizio di ogni parola: "egawa" trova Akira Egawa, non Hasegawa. Funzioni `dis...` in `index.html`, pagina `dis`, stato `ds`.
+- Nuovo set: aggiungere anche qui i disegnatori.
+- One Piece: solo i disegnatori scelti, in `DISO` (per ora AKIRA EGAWA). Limitless non pubblica regole sul riuso: non copiare tutto l'elenco senza il loro permesso. Per aggiungerne uno: cercare `!artist:nome_cognome` su onepiece.limitlesstcg.com, riportare numero e versione (`?v=1` = `_p1`), confrontare il conteggio, e aggiungere il nome in fondo a `DISN` se manca.
+- L'abbinamento passa da `lim()`. Escluse le carte con foto indicativa (ST21-015). Negli altri casi la carta aperta ha il link alla sua pagina su Limitless (`disLim`).
