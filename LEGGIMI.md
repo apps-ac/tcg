@@ -1,5 +1,5 @@
 # TCG
-Versione 0.41.0
+Versione 0.43.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -111,6 +111,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Dati dall'API pubblica di Limitless (`play.limitlesstcg.com/api`, nessuna chiave): tornei One Piece degli ultimi 30 giorni con almeno 16 giocatori. Si rileggono dopo 3 ore o con "Aggiorna". Copia in Cache Storage `tcg-deck`.
 - Le liste complete restano nell'API pochi giorni: l'app tiene quelle dei primi 16 che ha letto.
 - "I miei": liste salvate in `S.deck`, comprese in "Salva copia". Funzioni `dk...` in `index.html`.
+- Dalla 0.42.0: liste e classifica di tutti i giocatori (`v:2` nei tornei salvati; quelli di prima si rileggono una volta). Limitless toglie le liste dopo circa 10 giorni (visto il 1/1/2027): se una lista era già stata letta, resta. I tornei senza mazzi su Limitless non si mostrano.
 
 ## Mazzi ST
 - ST01-ST36 in giapponese e inglese da Koala Kollect; ST37 e ST38 solo in inglese, dall'elenco di Limitless (1 gennaio 2027).
@@ -125,3 +126,12 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - One Piece (0.41.0): `DISO` da opjson (GitHub ArthurG-data/opjson, CC BY 4.0, va citato), che riprende Limitless. Abbinamento per id Bandai e lingua, uguali agli id dell'app. Vuoti: ST01-ST05, molte promo giapponesi, parte di EB02, PRB01 e PRB02; lì la carta aperta ha il link a Limitless (`disLim`). Per i nuovi set: riscaricare opjson.
 - Un nome One Piece si unisce a quello Pokémon solo se è identico o se coincidono almeno due parole.
 - Prezzi nella pagina di un disegnatore (`ds.e`, `ds.o`): si leggono solo le carte mostrate (`listaD`, 120 alla volta) con `prezziV()`. "Ferma" / "Riprendi" = `disF`. L'ordine per prezzo si aggiorna a fine lettura.
+
+## Quantità in "Da comprare" (0.42.0)
+- `S.wq`: id carta -> copie da comprare, solo se più di una; `S.want` non cambia. Compresa in "Salva copia" e nel ripristino. "Presa" ne toglie una. Il mazzo mette in lista solo le copie che mancano, contando quelle già in lista in ogni versione.
+
+## I miei deck (0.43.0)
+- `regole.js` (da caricare accanto a `index.html`): costo, forza, counter e tratti da opjson (CC BY 4.0), carte e coppie vietate (`REGV`) dal sito ufficiale Bandai, regole scritte sulle carte (`REGL` copie senza limite, `REGD` limiti dei leader). Senza il file la sezione non compare.
+- A ogni nuovo set: rigenerare `REGC`. Quando Bandai cambia le vietate: aggiornare `REGV` con la data.
+- `S.mazzi` nella chiave di sempre, compreso in "Salva copia" e nel ripristino. Funzioni `mz...`; pagine di Deck `m` (deck), `a` (aggiungi), `c` (leader).
+- Le regole avvisano e non bloccano. Non è controllato il blocco stampato (formato Standard).
