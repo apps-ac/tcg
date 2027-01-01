@@ -18,11 +18,11 @@ main{max-width:620px;margin:auto;padding:16px}
 .seg{display:flex;background:var(--gr);border-radius:12px;margin:0 0 16px}.seg button{flex:1;padding:8px 6px}.seg [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
 .mz{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #e3e3e8}.mz b{display:block;font-size:17px}.mz>div{flex:1}
 .vs{text-align:center;font-weight:700;color:var(--ros);margin:10px 0}
-.k{position:relative;flex:none;width:58px;height:81px;border-radius:7px;background:linear-gradient(#2b86c5,var(--blu) 60%,#0a4371);color:#fff;padding:0;min-height:0;text-align:left;overflow:hidden;display:block;transition:transform .15s}
+.k{position:relative;flex:none;width:74px;height:103px;border-radius:8px;background:linear-gradient(#2b86c5,var(--blu) 60%,#0a4371);color:#fff;padding:0;min-height:0;text-align:left;overflow:hidden;display:block;transition:transform .15s}
 .k i{position:absolute;font-style:normal;font-weight:700}.k .c{top:2px;left:4px;font-size:15px}.k .f{top:3px;right:4px;font-size:13px}
 .k .n{left:3px;right:3px;bottom:3px;font-size:13px;line-height:1.05;font-weight:600;max-height:42px;overflow:hidden;overflow-wrap:anywhere}
 .k .o{top:20px;right:3px;background:var(--oro);color:#201800;border-radius:9px;padding:0 6px;font-size:13px}
-.k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dcdce2}.k .f.v{top:auto;bottom:3px;right:3px;background:#17171aee;border-radius:6px;padding:0 4px;font-size:13px}.k.gr{width:min(64vw,250px);height:auto;aspect-ratio:.716;border-radius:12px;margin:0 auto 12px;cursor:default}
+.k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dcdce2}.k .f.v{top:auto;bottom:3px;right:3px;background:#17171aee;border-radius:6px;padding:0 4px;font-size:13px}.k.gr{width:min(64vw,250px,27dvh);height:auto;aspect-ratio:.716;border-radius:12px;margin:0 auto 12px;cursor:default}
 .k.L{background:linear-gradient(#d8434a,var(--ros) 60%,#7c0c11)}.k.E{background:linear-gradient(#6a6a75,#34343c)}
 .k.rest{transform:rotate(14deg) scale(.9);filter:saturate(.45) brightness(.9)}.k.on{outline:3px solid var(--ver);outline-offset:1px}.k.sel{outline:4px solid var(--oro);outline-offset:1px}
 .g{display:flex;flex-wrap:wrap;gap:10px}
@@ -30,11 +30,11 @@ main{max-width:620px;margin:auto;padding:16px}
 <main id="m"></main>
 <style>
 #t{max-width:620px;margin:auto;display:none;flex-direction:column;height:100dvh}
-#t.si{display:flex}.met{flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:8px;justify-content:center}.met.av{background:#ece7e1}.met.io{background:#e2edf5}
+#t.si{display:flex}.met{flex:1;padding:6px 12px;display:flex;flex-direction:column;gap:8px;justify-content:center}.met.av{background:#ece7e1}.met.io{background:#e2edf5}
 .inf{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;align-items:center}.inf b{font-size:16px}.vt{display:inline-flex;gap:3px;vertical-align:middle}.vt span{width:10px;height:15px;border-radius:2px;background:var(--ros)}
-.fila{display:flex;gap:7px;min-height:86px;align-items:center}.fila .k{width:calc((100% - 36px)/6);max-width:62px;height:auto;aspect-ratio:.716}
-#voce{background:var(--ink);color:#fff;padding:8px 12px;min-height:58px;font-size:15px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:0;width:100%}#voce span{flex:1}#voce small{font-size:13px;opacity:.75;flex:none}
-#mano{display:flex;gap:7px;overflow-x:auto;padding:10px 12px 6px;min-height:100px;flex:none}
+#t{--w:min(calc((min(100vw,620px) - 52px)/5),9.7dvh)}.fila{display:flex;gap:7px;min-height:calc(var(--w)/.716);align-items:center}.met .k{width:var(--w);height:auto;aspect-ratio:.716}.capo{display:flex;gap:12px;align-items:center}.vuoto{color:#0007;font-size:14px}
+#voce{background:var(--ink);color:#fff;padding:6px 12px;min-height:52px;flex:none;font-size:15px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:0;width:100%}#voce span{flex:1}#voce small{font-size:13px;opacity:.75;flex:none}
+#mano{display:flex;gap:7px;overflow-x:auto;padding:8px 12px 6px;min-height:min(118px,17dvh);flex:none}#mano .k{width:min(74px,10.8dvh);height:auto;aspect-ratio:.716}
 #cmd{display:flex;gap:8px;padding:6px 12px 12px;flex:none}#cmd .p{flex:1}
 #fo{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:5}#fo.si{display:flex}
 #fg{background:#fff;width:100%;max-width:620px;max-height:82dvh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 20px}
@@ -81,7 +81,7 @@ const D={
 const MAZ=[{l:"OP09-042",nome:"Il mio Buggy",c:{"OP09-056":4,"OP18-051":3,"OP18-047":2,"OP18-053":1,"OP17-054":1,"OP10-045":4,"ST25-002":4,"ST25-005":4,"OP16-056":4,"OP09-048":4,"ST25-003":4,"EB05-021":4,"OP09-051":3,"OP18-059":3,"OP09-057":4,"OP16-058":1}},{l:"OP17-039",nome:"Rocks.D.Xebec",c:{"OP17-050":3,"OP08-051":2,"OP17-045":4,"OP17-052":4,"OP17-054":4,"OP17-046":4,"OP17-042":3,"OP17-044":2,"OP17-049":4,"OP17-040":4,"OP17-048":4,"OP17-118":4,"OP17-055":4,"OP17-056":4}}];
 // ---------- regole della partita ----------
 let G=null,ID=0;
-const UI={pausa:async()=>{},scegli:null,difesa:null,mostra:()=>{}};
+const UI={trig:async()=>true,pausa:async()=>{},scegli:null,difesa:null,mostra:()=>{}};
 const d=c=>D[c.n],mesc=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const crea=n=>({n,id:++ID,rest:false,don:0,pt:0,pb:0,noatk:0,entr:0,us:0,us2:0,neg:0,unb:0});
 const alt=P=>G.p[1-P.i],mio=P=>G.p[G.c]===P;
@@ -171,7 +171,7 @@ async function attacca(P,a,x){const A=alt(P);a.rest=true;G.b={a,x,P};dico(`${nom
  for(const c of r.c)if(A.mano.includes(c))await usaCounter(A,c,x);
  const fa=forza(a,P),fx=forza(x,A);await UI.pausa();
  if(!(P.campo.includes(a)||a==P.L)||!(A.campo.includes(x)||x==A.L)){}
- else if(fa>=fx){if(x==A.L){if(!A.vita.length)fine(A,`${A.nome} è colpito senza più vite`);else{const v=A.vita.shift();dico(`${A.nome} perde una vita: ${fa} contro ${fx}`,'v');if(v.n=='OP09-057'&&await si(A,'Trigger Cross Guild: la usi subito invece di prenderla in mano?',()=>true)){A.scarti.push(v);await MAIN['OP09-057'](A)}else A.mano.push(v)}}
+ else if(fa>=fx){if(x==A.L){if(!A.vita.length)fine(A,`${A.nome} è colpito senza più vite`);else{const v=A.vita.shift();dico(`${A.nome} perde una vita: ${fa} contro ${fx}`,'v');if(v.n=='OP09-057'&&await UI.trig(v,A)){A.scarti.push(v);await MAIN['OP09-057'](A)}else A.mano.push(v)}}
   else{const ko=x.n=='ST25-005'&&!x.neg&&A.L.n=='OP09-042';esci(A,x,'scarti');dico(`${nome(x)} va KO: ${fa} contro ${fx}`,'v');if(ko&&A.mano.length<=3)pesca(A,1)}}
  else dico(`Attacco fermato: ${fa} contro ${fx}`);
  for(const Q of G.p)for(const c of[Q.L,...Q.campo])c.pb=0;G.b=null;UI.mostra()}
@@ -219,9 +219,9 @@ function mani(){const M=MAZ[miei];if(!pd.m)pd.m=mesc(Object.entries(M.c).flatMap
  <div class="duel"><div><b>${pr(M.c[n],5)}%</b>nella mano iniziale</div><div><b>${pr(M.c[n],8)}%</b>entro 8 carte viste</div></div>
  <p class="s">Almeno una copia, senza contare il cambio mano e le pescate degli effetti.</p><h2 style="margin:18px 0 10px">Tutto il mazzo</h2><div class="g">${Object.keys(M.c).map(x=>carta(crea(x),null,x==n?'sel':'',`data-a="pr" data-v="${x}"`)).join('')}</div>`}
 function tavolo(){if(!G)return;const[P,A]=G.p,b=G.b,mia=!P.ai&&G.c==0&&!!att;
- const campo=(Q)=>[Q.L,...Q.campo].map(c=>{let x='';if(sel&&Q==A&&bersagli(P,sel).includes(c))x='on';else if(b&&(b.a==c||b.x==c))x='sel';else if(sel==c)x='sel';else if(mia&&!sel&&Q==P&&(puoiAttaccare(P,c)||puoiAttivare(P,c)))x='on';return carta(c,Q,x,`data-a="c" data-v="${c.id}"`)}).join('');
+ const campo=(Q,l)=>l.map(c=>{let x='';if(sel&&Q==A&&bersagli(P,sel).includes(c))x='on';else if(b&&(b.a==c||b.x==c))x='sel';else if(sel==c)x='sel';else if(mia&&!sel&&Q==P&&(puoiAttaccare(P,c)||puoiAttivare(P,c)))x='on';return carta(c,Q,x,`data-a="c" data-v="${c.id}"`)}).join('');
  const inf=Q=>`<div class="inf"><b>${Q.nome}</b><span>Vite <span class="vt">${'<span></span>'.repeat(Q.vita.length)}</span> ${Q.vita.length}</span><span>DON!! <b>${Q.don}</b>/${10-Q.dd}</span><span>Mano ${Q.mano.length}</span><span>Mazzo ${Q.maz.length}</span></div>`;
- $('av').innerHTML=inf(A)+`<div class="fila">${campo(A)}</div>`;$('io').innerHTML=`<div class="fila">${campo(P)}</div>`+inf(P);
+ const capo=Q=>`<div class="capo">${campo(Q,[Q.L])}${inf(Q)}</div>`,fila=Q=>`<div class="fila">${campo(Q,Q.campo)||'<span class="vuoto">Nessun personaggio in campo</span>'}</div>`;$('av').innerHTML=capo(A)+fila(A);$('io').innerHTML=fila(P)+capo(P);
  const l=G.log[0];$('voce').innerHTML=`<span aria-live="polite">${h(sel?`Chi attacca ${nome(sel)} (${forza(sel,P)})? Tocca un bersaglio verde`:l?l.t:'')}</span><small>Cronaca</small>`;
  const sc=$('mano').scrollLeft;$('mano').innerHTML=P.mano.map(c=>carta(c,null,mia&&!sel&&puoiGiocare(P,c)?'on':'',`data-a="h" data-v="${c.id}"`)).join('');$('mano').scrollLeft=sc;
  $('cmd').innerHTML=`<button data-a="esci">Esci</button>${G.vince!=null?'<button class="p" data-a="via">Rivincita</button>':sel?'<button class="p" data-a="ann">Annulla attacco</button>':`<button class="p" data-a="fine" ${mia?'':'disabled'}>${mia?'Fine turno':G.c?'Gioca l’avversario':'Attendi'}</button>`}<button data-a="vel" aria-label="Velocità">${velo>400?'1×':'3×'}</button>`}
@@ -230,6 +230,7 @@ let ris=null;const chiedi=s=>new Promise(r=>{ris=v=>{ris=null;giu();r(v)};foglio
 UI.mostra=()=>{if($('t').className)tavolo()};
 UI.pausa=async()=>{const g=giro;tavolo();await new Promise(r=>setTimeout(r,velo));if(g!=giro)await new Promise(()=>{})};
 UI.si=t=>chiedi(`<h2>${h(t)}</h2><div class="b"><button class="p" data-r="1">Sì</button><button data-r="0">No</button></div>`).then(v=>v=='1');
+UI.trig=async(c,A)=>{const k=d(c),v=await chiedi(`<h2>${A.ai?'Trigger dell’avversario':'Hai trovato un trigger'}</h2><p class="s">${A.ai?'Ha perso una vita e usa subito questa carta.':'È la vita che hai perso. Puoi usarla gratis adesso o prenderla in mano.'}</p>${carta(c,null,'gr')}<h2>${h(k[0])}</h2><p>${h(k[7])}</p><div class="b">${A.ai?'<button class="p" data-r="1">Avanti</button>':'<button class="p" data-r="1">Usa il trigger</button><button data-r="0">Prendi in mano</button>'}</div>`);return v=='1'};
 UI.vedi=(t,c)=>chiedi(`<h2>${h(t)}</h2><div class="g" style="margin-top:12px">${c.map(x=>carta(x)).join('')}</div><div class="b"><button class="p" data-r="1">Avanti</button></div>`);
 UI.scegli=async(t,c,mi,ma,P)=>{const s=new Set();let f=c[0];for(;;){const Q=G.p.find(Q=>Q.campo.includes(c[0]));
  const v=await chiedi(`<h2>${h(t)}</h2><p class="s">${mi==ma?`Scegline ${mi}`:`Da ${mi} a ${ma}`}</p><div class="g">${c.map((x,i)=>carta(x,Q,s.has(i)?'sel':'',`data-r="c${i}"`)).join('')}</div><p class="s" style="margin:12px 0 0">${h(D[f.n][0])}: ${h(D[f.n][7])}</p><div class="b"><button class="p" data-r="ok" ${s.size<mi?'disabled':''}>${s.size?`Conferma ${s.size}`:mi?'Conferma':'Nessuna'}</button></div>`);
