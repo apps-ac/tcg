@@ -1,5 +1,5 @@
 # TCG
-Versione 0.43.0
+Versione 0.49.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -135,3 +135,38 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - A ogni nuovo set: rigenerare `REGC`. Quando Bandai cambia le vietate: aggiornare `REGV` con la data.
 - `S.mazzi` nella chiave di sempre, compreso in "Salva copia" e nel ripristino. Funzioni `mz...`; pagine di Deck `m` (deck), `a` (aggiungi), `c` (leader).
 - Le regole avvisano e non bloccano. Non è controllato il blocco stampato (formato Standard).
+
+## Prova il deck (0.44.0)
+- `sfida.js` (da caricare accanto a `index.html`): partita contro il computer. Senza il file i pulsanti non compaiono. Pagine di Deck: `v` (prova), `w` (avversario), `g` (partita), `s` (scontri). Funzioni `pv...`, `sf...`, `sc...`; in uso `S.sfl` (lingua delle foto nella sfida).
+- Effetti programmati in `PRONTE` (testo breve), `ENTRA`, `MAIN`, `attiva`, `attacca`, `evC`: per ora le 31 carte di Buggy (OP09-042) e Rocks.D.Xebec (OP17-039). Per le altre si vede la carta e si usa "A mano". Parole chiave in `SFC`, dai testi di opjson (CC BY 4.0).
+- Semplificazioni: Mr.4 (OP18-051), Gloriosa e Rocks Pirates agiscono solo sui personaggi avversari; il computer non usa eventi principali ed effetti "attiva" non programmati, tranne quello del leader, che chiede alla persona a ogni suo turno.
+- Scontri veri: `standings` e `pairings` di Limitless per ogni torneo in elenco, sommati per coppia di leader. Copia in Cache Storage `tcg-deck`, voce `scontri`.
+- Costo 0 per 26 eventi che in opjson non hanno il costo: letto sulle foto una per una.
+
+## Effetti di OP18 (0.45.0)
+- Tutte le 119 carte di OP18 sono automatiche: 103 in `E` dentro `sfida.js` (una voce per carta, testo breve ed effetti; i campi sono spiegati sopra `E`), 4 della prima lista, 12 con sole parole chiave o senza effetto.
+- Nuovo nel motore: fine turno (`fineTurno`), KO con sostituzioni (`muore`), rimozione per effetto (`togli`), forza base (`base`), costo dalla mano (`costoM`), parole chiave date (`date`, `dà`), carte che non si riattivano (`nr`) o non vanno a riposo (`nob`).
+- Resta a mano solo metà effetto di Van Augur (OP18-080): la pescata legata al leader Teach, che non è programmato.
+- Semplificazioni: i DON!! rimessi nel mazzo si prendono prima da quelli a riposo, poi dagli attivi, poi dagli assegnati; Franky (OP18-034) può giocare anche luoghi.
+
+## Liste di Franky, Saint Gunko e Spandam (0.46.0)
+- 13 carte di altri set in `E` (secondo blocco, `Object.assign`). Le tre liste vere sono in `MAZ`, quindi sempre tra gli avversari pronti, anche quando Limitless le toglie.
+- Nuovo campo `im` (non si toglie con effetti avversari); `men` = DON!! da mettere a riposo all'inizio del turno.
+
+## Liste di Mr.0 Crocodile, Nico Robin e Luffy ST10 (0.47.0)
+- 35 carte in `E` (terzo blocco) e tre liste vere in `MAZ`. `SAG` e `SPE`: carte con attributo Wisdom e Special, da opjson.
+- Nuovo: turno in più (`extra`), forza che dura fino al prossimo turno avversario (`lg`), danno evitato scartando Gloriosa (`scudo`), counter senza forza (`c0`), costo ridotto dopo uno scarto per effetto (`sc`).
+- Interpretazione: in Nico Robin EB05-033 la condizione iniziale vale anche per i 4 DON!!. Il computer non usa il counter di OP14-118.
+
+## Liste di Law, Enel e Luffy & Ace (0.48.0)
+- 41 carte in `E` (quarto blocco) e tre liste vere in `MAZ`: ora sono 11.
+- Nuovo: scambio di forza base (`scambia`, in battaglia si annulla con `bb`), forza base e costo che durano (`bl`, `cl`), costo ridotto in mano (`cm`), mazzo DON!! da 6 (Enel).
+- Letture del testo: il leader Luffy & Ace non conta come Monkey.D.Luffy o Portgas.D.Ace; negli eventi di Enel la condizione sul leader vale per tutto il testo; Enel dà sempre tutti i DON!! a riposo che può, fino a 4.
+
+## Frasi comuni (0.49.0)
+- `FX` in `sfida.js`: effetti di 1.538 carte ricavati in automatico dai testi inglesi di opjson. Una carta entra solo se tutto il testo è stato capito; le altre restano a mano. Il significato dei codici è nel commento sopra `te`.
+- `daFX` trasforma ogni carta in una voce di `E`; `testoFX` scrive il testo in italiano. Le carte scritte a mano in `E` e `PRONTE` hanno la precedenza.
+- Nuovo nel motore: effetti sempre attivi (`au`, `cf`, `na`, `ik`, `ib`), "quando blocca" (`ob`), costo cambiato per un tempo (`cg`), parole chiave che durano (`kl`, `kb`).
+- Lettura del testo: in "Se..., fai A. Poi B" la condizione vale anche per B.
+- Il computer sceglie con un punteggio (`val`, `vk`): semplice, non guarda i turni dopo.
+- `impara.js`: legge i testi dei nuovi set e prepara `FX`. Non fa parte dell'app.
