@@ -1,5 +1,5 @@
 # TCG
-Versione 0.53.0
+Versione 0.54.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -202,3 +202,4 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Dal dettaglio della carta al set (0.53.0)
 - Il nome del set nella scheda (`setBt`) apre il set in Consulta, nella lingua della carta, sulla carta evidenziata (`vaiSet`). Indietro torna alla pagina di prima e rimette la lingua che c'era (`lgP`). Le raccolte fuori dalle ere restano testo.
 - One Piece: il set è quello della versione, non quello del numero (una ristampa porta al set in cui è uscita).
+- Ultime ricerche (0.54.0): una riga si elimina strisciando a sinistra (`crG`, `ceElim`), con Annulla.
