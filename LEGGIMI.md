@@ -1,5 +1,5 @@
 # TCG
-Versione 0.50.0
+Versione 0.51.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -184,8 +184,11 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Lettore dei codici nel repo, Tesseract.js 5.1.1 (Apache 2.0): `tesseract.min.js`, `worker.min.js`, `tesseract-core-simd-lstm.wasm.js` (telefoni recenti), `tesseract-core-lstm.wasm.js` (gli altri), `eng.traineddata.gz`. Si scarica alla prima scansione e resta in Cache Storage `tcg-lettore-5.1.1`. Cambiando versione, cambiare il nome in `sw.js`.
 
 ## Cerca carta (0.50.0)
-- Solo One Piece. Pagina `cerca`, stato `ce`, funzioni `ce...` in `app.js`; si apre dall'elenco dei set in Consulta.
+- One Piece; Pokémon dalla 0.51.0 (sotto). Pagina `cerca`, stato `ce`, funzioni `ce...` in `app.js`; si apre dall'elenco dei set in Consulta.
 - Ogni parola è cercata come pezzo di testo in numero (anche senza trattino), sigla del set, nomi inglese e giapponese, tipo e tratti (`regole.js`). Nel nome del set solo se la parola non compare altrove: così "luffy" non porta tutte le carte dei mazzi che hanno Luffy nel nome.
 - Suggerimenti raggruppati per nome (`nm` = nome scelto), al massimo 8 più 3 set. Risultati 60 alla volta.
 - Filtri in `ce.f`: dentro un gruppo basta una voce, tra gruppi devono valere tutti. I numeri tengono conto degli altri filtri.
 - Ultime 6 ricerche in `localStorage` `tcg-cerca`, solo su quel telefono: fuori da `le-mie-carte-v1` e da "Salva copia".
+- Pokémon (0.51.0, `ceTestoPk`): numero, nome italiano e giapponese. Un numero da solo è quello della carta o un pezzo del nome; `6/103` vale `006/103`. Se non si trova niente si guarda anche nome e sigla del set ("charizard fiamme"). Il set si sceglie dai suggerimenti (`ce.st`).
+- Filtri Pokémon (`cePk`): era, tipo (Pokémon = carte dell'album, energie riconosciute dal nome, il resto Allenatore), rarità nei gruppi dell'album, possedute. Ricerche in `tcg-cerca-pk`.
+- Circa 3.100 carte giapponesi non hanno il nome italiano: si trovano solo col nome giapponese, il numero o il set.
