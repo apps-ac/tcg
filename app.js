@@ -1,7 +1,10 @@
 {
-const VERSIONE='0.51.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
+const VERSIONE='0.52.0',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=VERSIONI.map(([l,set,n,img,va,r,promo,lv,ind,or])=>({g:'op',id:'op:'+l+':'+img,l,set,n,img,va,r,promo,lv,ind,or:set=='PR'?ORIGINI[or]||'Origine non indicata':''})).concat(PK.map(([l,set,n,img,it,jp,r,nf])=>({g:'pk',id:'pk:'+l+':'+img,l,set,n,img,it,jp,r,nf})));
+/* nomi che mancano nei dati: italiano delle carte giapponesi (nomi.js), inglese delle promo One Piece da una carta con lo stesso nome giapponese */
+if(typeof NOMIT!='undefined')for(const v of V)if(v.g=='pk'&&v.l=='jp'&&!v.it&&Object.hasOwn(NOMIT,v.jp))v.it=NOMIT[v.jp];
+{const m={},k=s=>String(s||'').normalize('NFKC');for(const n in CARTE)if(CARTE[n][0]&&CARTE[n][1])m[k(CARTE[n][0])]=CARTE[n][1];for(const n in CARTE)if(!CARTE[n][1]&&m[k(CARTE[n][0])])CARTE[n][1]=m[k(CARTE[n][0])]}
 /* album: le carte speciali di tutti i set; quelle già presenti nei set restano le stesse */
 const GR=[['AR','Rara illustrazione (AR)'],['SAR','Illustrazione speciale (SAR)'],['UR','Ultra rara'],['SEG','Segreta o oro'],['CHR','Character (CHR, CSR)'],['SH','Shiny, radiosa o simile'],['TG','Galleria allenatori'],['EXV','ex, GX, V, LIV.X e simili'],['MAX','VMAX, VSTAR, V-UNION'],['PRI','Prisma'],['PR','Promo'],['CEL','Celebrativa'],['HOL','Holo'],['RAR','Rara'],['NC','Non comune'],['COM','Comune'],['ND','Rarità non indicata']],GRN=Object.fromEntries(GR.map(g=>[g[0],g[1]])),TA={},DEX={},ALN={};
 {const c={};for(const v of V)c[v.id]=v;for(const[l,cod,righe]of ALBUM)for(const[n,nm,g,dn,nf]of righe){const dx=[].concat(dn),id='pk:'+l+':'+cod+'_'+n;ALN[id]=[g,ALBSET[l][cod][1],ALBSET[l][cod][0]];for(const x of dx)(DEX[x]=DEX[x]||[]).push(id);
@@ -616,7 +619,7 @@ const statoOff=()=>off.err?off.err:!off.app?'Preparo l’app…':(off.gira?'Salv
 const pronta=async()=>!!(await (await caches.open(FILE)).match('index.html').catch(()=>0));
 async function salvaApp(){if(!('serviceWorker'in navigator)||!window.caches){off.err='Questo browser non lo permette.';return}
  try{await navigator.serviceWorker.register('sw.js')}catch{off.app=navigator.onLine?false:await pronta();if(!off.app){off.err=navigator.onLine?'Manca il file sw.js su GitHub.':'Serve una prima apertura con la connessione.';return}}
- try{const c=await caches.open(FILE),f=['app.js?v='+VERSIONE,'carte.js?v='+VERSIONE,'album.js?v='+VERSIONE,'disegnatori.js?v='+VERSIONE,'regole.js?v='+VERSIONE,'sfida.js?v='+VERSIONE,'icona.png?v=1'];
+ try{const c=await caches.open(FILE),f=['app.js?v='+VERSIONE,'carte.js?v='+VERSIONE,'nomi.js?v='+VERSIONE,'album.js?v='+VERSIONE,'disegnatori.js?v='+VERSIONE,'regole.js?v='+VERSIONE,'sfida.js?v='+VERSIONE,'icona.png?v=1'];
   if(navigator.onLine){for(const u of f)if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}
    const r=await fetch('index.html',{cache:'no-cache'}),t=await r.clone().text();if(r.ok&&t.includes("VERSIONE='"+VERSIONE+"'")){await c.put('index.html',r);for(const k of await c.keys())if(/\.js\?v=/.test(k.url)&&!k.url.endsWith('?v='+VERSIONE))await c.delete(k)}}
  }catch{}
@@ -695,20 +698,22 @@ const ceF0=()=>({c:[],t:[],r:[],v:[],m:[],e:[]}),ceMie=['Le mie',['si','no'],x=>
 /* filtri di ogni gioco: titolo, voci, nome della voce, valori della carta */
 const ceOp={c:['Colore',Object.keys(ceC),x=>ceC[x][0],v=>CARTE[v.n][3]||[]],t:['Tipo',Object.keys(ceT),x=>ceT[x],v=>[CARTE[v.n][2]]],r:['Rarità',ceR,x=>x,v=>[v.r]],v:['Versione',Object.keys(ceV),x=>ceV[x],v=>[v.va]],m:ceMie};
 /* Pokémon: tipo ricavato dall'album (Pokémon) e dal nome (energie); rarità nei gruppi dell'album, per le altre carte il gruppo più comune della stessa rarità; AL = raccolte fuori dalle ere */
-const ceEn=v=>v.it?/^(Energia |Multienergia|Duplice Energia|Neoenergia|Super Energia Extra|Idro Energia|Magma Energia)/.test(v.it):/エネルギー◇?$|^ユニットエネルギー/.test(v.jp),ceTP={P:'Pokémon',A:'Allenatore',E:'Energia'};
+const ceEn=v=>/^(Energia |Multienergia|Duplice Energia|Neoenergia|Super Energia Extra|Idro Energia|Magma Energia)/.test(v.it)||/エネルギー◇?$|^ユニットエネルギー/.test(v.jp),ceTP={P:'Pokémon',A:'Allenatore',E:'Energia'};
 let cePkM=null;const cePkD=()=>{if(cePkM)return cePkM;const c={},g={},e={};for(const v of V)if(v.g=='pk'&&ALN[v.id]){const o=c[v.r]=c[v.r]||{},k=ALN[v.id][0];o[k]=(o[k]||0)+1}for(const r in c)g[r]=Object.keys(c[r]).reduce((a,b)=>c[r][b]>c[r][a]?b:a);g['']='ND';for(const x of ERE)for(const s of x.set)e[s]=x.id;return cePkM={g,e}};
 const cePk={e:['Era',[...ERE.map(e=>e.id),'AL'],x=>ERE.find(e=>e.id==x)?.nome||'Altre raccolte',v=>[cePkD().e[v.set]||'AL']],t:['Tipo',Object.keys(ceTP),x=>ceTP[x],v=>[ALN[v.id]?'P':ceEn(v)?'E':'A']],r:['Rarità',GR.map(g=>g[0]),x=>GRN[x],v=>[ALN[v.id]?.[0]||cePkD().g[v.r]||'ND']],m:ceMie};
 const ceG=()=>pk()?cePk:ceOp;
 let ce={p:'',q:'',nm:'',st:'',l:'',f:ceF0(),n:60},ceI=null,ceIP=null,ceW='';
 const ceCod=s=>s.replace(/[^a-z0-9]/g,''),ceNome=v=>v.g=='pk'?nome(v):CARTE[v.n][1]||CARTE[v.n][0]||v.n,ceQuante=a=>{const n=a.length,c=n==1?'1 carta':n.toLocaleString('it-IT',{useGrouping:true})+' carte';return pk()?c:carteN(new Set(a.map(v=>v.n)).size)+', '+ceVers(n)},ceVers=n=>n==1?'1 versione':n.toLocaleString('it-IT',{useGrouping:true})+' versioni';
 const ceIdx=()=>ceI||(ceI=V.filter(v=>v.g=='op').map(v=>{const c=CARTE[v.n];return{v,t:piano([v.n,v.n.replace('-',''),v.set,c[0]||'',c[1]||'',ceT[c[2]]||'',...regN(v.n).t].join(' ')),s:piano((NOMI[v.set]||'')+' '+(TIT[v.set]||''))}}));
+/* nomi dell'edizione italiana -> come sono scritti nei dati. Valgono solo per la ricerca; l'inizio del nome basta se da solo non trova altro */
+const ceAL={rufy:'luffy',bagy:'buggy',barbabianca:'newgate',barbanera:'teach',drakul:'dracule',jimbei:'jinbe',akainu:'sakazuki',aokiji:'kuzan',kizaru:'borsalino',fujitora:'issho',ryokugyu:'aramaki',ener:'enel',coby:'koby',kobi:'koby',hermeppo:'helmeppo',bibi:'vivi',creek:'krieg',francky:'franky',usop:'usopp',orso:'kuma'};
 /* tutte le carte che rispondono al testo, prima di lingua e filtri */
 /* Pokémon. Un numero da solo è il numero della carta o un pezzo del nome; 6/103 vale 006/103. Se con numero, nome e sigla non si trova niente si guarda anche il nome del set */
 const ceIdxP=()=>ceIP||(ceIP=V.filter(v=>v.g=='pk').map(v=>({v,t:piano([v.n,v.it,v.jp].join(' ')),k:v.kn||'',z:/^\d+/.test(v.n)?String(parseInt(v.n)):'',s:piano([TIT[v.set]||'',NOMI[v.set]||'',v.img.split('_')[0]].join(' '))})));
 const ceTestoPk=()=>{const I=ceIdxP(),w=piano(ce.q).split(/\s+/).filter(Boolean);if(ce.st)return I.filter(i=>i.v.set==ce.st).map(i=>i.v);if(!w.length&&!ce.nm)return[];
  const F=w.map(x=>{if(/^\d+\/\d+$/.test(x)){const y=x.split('/').map(Number).join('/');return i=>i.k==y}if(/^\d+$/.test(x)){const y=String(+x),no=i=>i.t.replace(/^\S+/,'').includes(x);return i=>i.z==y||no(i)}return i=>i.t.includes(x)}),nm=i=>!ce.nm||ceNome(i.v)==ce.nm;
  let a=I.filter(i=>nm(i)&&F.every(f=>f(i)));if(!a.length)a=I.filter(i=>nm(i)&&F.every((f,n)=>f(i)||i.s.includes(w[n])));return a.map(i=>i.v)};
-let ceMem=null;const ceTesto=()=>{const k=[gioco,ce.q,ce.nm,ce.st].join('|');if(ceMem?.k==k)return ceMem.a;if(pk()){const a=ceTestoPk();ceMem={k,a};return a}const I=ceIdx(),w=piano(ce.q).split(/\s+/).filter(Boolean).map(x=>{const z=/\d/.test(x)&&ceCod(x),ok=i=>i.t.includes(x)||!!z&&i.t.includes(z);return I.some(ok)?ok:i=>i.s.includes(x)});
+let ceMem=null;const ceTesto=()=>{const k=[gioco,ce.q,ce.nm,ce.st].join('|');if(ceMem?.k==k)return ceMem.a;if(pk()){const a=ceTestoPk();ceMem={k,a};return a}const I=ceIdx(),w=piano(ce.q).split(/\s+/).filter(Boolean).map(x=>{const z=/\d/.test(x)&&ceCod(x),ok=i=>i.t.includes(x)||!!z&&i.t.includes(z);const al=Object.hasOwn(ceAL,x)?ceAL[x]:'';if(al)return i=>ok(i)||i.t.includes(al);if(I.some(ok))return ok;const in1=x.length>2&&Object.keys(ceAL).filter(k=>k.startsWith(x)).map(k=>ceAL[k]);return in1&&in1.length?i=>in1.some(y=>i.t.includes(y)):i=>i.s.includes(x)});
  const a=w.length||ce.nm?I.filter(i=>(!ce.nm||ceNome(i.v)==ce.nm)&&w.every(f=>f(i))).map(i=>i.v):[];ceMem={k,a};return a};
 const ceLin=()=>ceTesto().filter(v=>!ce.l||v.l==ce.l),cePassa=(v,salta)=>{const G=ceG();for(const k in G)if(k!=salta&&ce.f[k].length&&!G[k][3](v).some(x=>ce.f[k].includes(x)))return false;return true},ceNf=()=>Object.values(ce.f).reduce((s,a)=>s+a.length,0);
 const ceLe=()=>{try{const a=JSON.parse(localStorage.getItem(ceKey()));return Array.isArray(a)?a.filter(x=>typeof x=='string'&&x.trim()).map(x=>x.slice(0,60)).slice(0,6):[]}catch{return[]}},ceRic=t=>{t=t.trim().slice(0,60);if(t)try{localStorage.setItem(ceKey(),JSON.stringify([t,...ceLe().filter(x=>piano(x)!=piano(t))].slice(0,6)))}catch{}};

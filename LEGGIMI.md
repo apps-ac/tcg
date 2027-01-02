@@ -1,5 +1,5 @@
 # TCG
-Versione 0.51.0
+Versione 0.52.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -191,4 +191,10 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Ultime 6 ricerche in `localStorage` `tcg-cerca`, solo su quel telefono: fuori da `le-mie-carte-v1` e da "Salva copia".
 - Pokémon (0.51.0, `ceTestoPk`): numero, nome italiano e giapponese. Un numero da solo è quello della carta o un pezzo del nome; `6/103` vale `006/103`. Se non si trova niente si guarda anche nome e sigla del set ("charizard fiamme"). Il set si sceglie dai suggerimenti (`ce.st`).
 - Filtri Pokémon (`cePk`): era, tipo (Pokémon = carte dell'album, energie riconosciute dal nome, il resto Allenatore), rarità nei gruppi dell'album, possedute. Ricerche in `tcg-cerca-pk`.
-- Circa 3.100 carte giapponesi non hanno il nome italiano: si trovano solo col nome giapponese, il numero o il set.
+
+## Nomi che mancavano (0.52.0)
+- `nomi.js` (da caricare accanto a `index.html`): `NOMIT`, 734 nomi giapponesi di Allenatori ed Energie con il nome italiano. In `app.js` riempie `it` dove manca. Senza il file l'app funziona come prima.
+- Fonti: TCGdex (MIT) per inglese e italiano, PTCG-database (MIT) per illustratore, tipo ed effetto giapponesi, PokeAPI per gli strumenti, Limitless per tre set (SV4a, S8b, M2a). Abbinati per illustratore, numeri nell'effetto, tipo e anno, poi rivisti uno per uno. Sul campione di controllo il metodo automatico aveva 2 errori su 74, prima della revisione.
+- Restano in giapponese i nomi senza un abbinamento sicuro: si trovano col nome giapponese, il numero o il set.
+- Promo One Piece senza nome inglese (39): nome preso da una carta con lo stesso nome giapponese.
+- `ceAL`: nomi dell'edizione italiana di One Piece (Rufy, Bagy, Barbabianca...), solo per la ricerca.
