@@ -1,5 +1,5 @@
 # TCG
-Versione 0.52.0
+Versione 0.53.0
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -198,3 +198,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Restano in giapponese i nomi senza un abbinamento sicuro: si trovano col nome giapponese, il numero o il set.
 - Promo One Piece senza nome inglese (39): nome preso da una carta con lo stesso nome giapponese.
 - `ceAL`: nomi dell'edizione italiana di One Piece (Rufy, Bagy, Barbabianca...), solo per la ricerca.
+
+## Dal dettaglio della carta al set (0.53.0)
+- Il nome del set nella scheda (`setBt`) apre il set in Consulta, nella lingua della carta, sulla carta evidenziata (`vaiSet`). Indietro torna alla pagina di prima e rimette la lingua che c'era (`lgP`). Le raccolte fuori dalle ere restano testo.
+- One Piece: il set è quello della versione, non quello del numero (una ristampa porta al set in cui è uscita).
