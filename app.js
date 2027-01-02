@@ -1,5 +1,5 @@
 {
-const VERSIONE='0.49.2',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
+const VERSIONE='0.49.3',KEY='le-mie-carte-v1',$=i=>document.getElementById(i),m=$('m'),d=$('d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=VERSIONI.map(([l,set,n,img,va,r,promo,lv,ind,or])=>({g:'op',id:'op:'+l+':'+img,l,set,n,img,va,r,promo,lv,ind,or:set=='PR'?ORIGINI[or]||'Origine non indicata':''})).concat(PK.map(([l,set,n,img,it,jp,r,nf])=>({g:'pk',id:'pk:'+l+':'+img,l,set,n,img,it,jp,r,nf})));
 /* album: le carte speciali di tutti i set; quelle già presenti nei set restano le stesse */
@@ -373,17 +373,19 @@ const quando=t=>{const x=new Date(t),o=x.toLocaleTimeString('it-IT',{hour:'2-dig
 const giorno=t=>{const x=new Date(t),n=new Date();return x.toDateString()==n.toDateString()?'oggi alle '+x.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):x.toLocaleDateString('it-IT',{day:'numeric',month:'numeric',...(x.getFullYear()!=n.getFullYear()?{year:'2-digit'}:{})})},conSe=(c,v)=>`<span class="${c>0?'su1':'giu'}">${c>0?'▲ +':'▼ −'}${mostra([Math.abs(c),v])}`;
 function delta(id){const x=P[id];if(!x?.p)return'';if(x.v){const c=x.p[0]-x.v[0],g=giorno(x.v[2]);return conSe(c,x.p[1])+` (${(Math.abs(c)/x.v[0]*100).toLocaleString('it-IT',{maximumFractionDigits:1})}%), era ${mostra(x.v)} ${/^oggi/.test(g)?g:'il '+g}</span>`}if(x.d){const g=giorno(x.d);return`<span class="ug">= Invariato ${/^oggi/.test(g)?'da '+g:'dal '+g}</span>`}return'<span class="ug">Primo prezzo letto</span>'}
 const imCT=u=>!u?'':/^https:/.test(u)?u:'https://www.cardtrader.com/'+u.replace(/^\//,'');
+/* icona di "Aggiorna" nel riquadro del prezzo */
+const ICR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>';
 function box(v){const x=P[v.id],r=stP[v.id],cop=n=>n==1?'1 copia':n+' copie';let h='',sotto='';
  if(x){h=x.p?`<span class="sub">CardTrader, a partire da</span><b>${mostra(x.p)}</b><span class="dz">${delta(v.id)}</span><p class="sub">${cop(x.n)}: PRO, CT Zero, Near Mint, ${LNG[v.l].toLowerCase()}</p>`:`<span class="sub">CardTrader</span><strong>Nessuna copia con i tuoi filtri</strong>`;
   if(x.o&&(!x.p||x.o[0]<x.p[0]))h+=`<p class="sub">Near Mint da altri venditori: da ${mostra(x.o)}</p>`;if(x.q)h+=`<p class="sub">In altre condizioni: da ${mostra(x.q)}${x.q[2]?' ('+esc(x.q[2])+')':''}</p>`;
-  h+=`<p class="sub">${r?.gira?'Aggiorno…':r?.e?esc(r.e)+' Ultimo prezzo: '+quando(x.t):'Letto '+quando(x.t)}</p>`}
+  h+=tok&&!r?.e?`<button class="agp" data-ct="rifai" data-id="${v.id}"${r?.gira?' disabled':''}>${ICR}<span>${r?.gira?'Aggiorno…':`Letto ${quando(x.t)} · <b>Aggiorna</b>`}</span></button>`:`<p class="sub">${r?.gira?'Aggiorno…':r?.e?esc(r.e)+' Ultimo prezzo: '+quando(x.t):'Letto '+quando(x.t)}</p>`}
  else if(!tok)return`<button data-ct="apri">Vedi il prezzo: collega CardTrader</button>`;
  else if(!r||r.gira)h='<span class="sub">CardTrader</span><strong>Cerco il prezzo…</strong>';
  else if(r.e)h=`<span class="sub">CardTrader</span><strong>${esc(r.e)}</strong>`;
  else if(r.b.length)h=`<span class="sub">CardTrader</span><strong>Quale versione è la tua?</strong><p class="sub">Con questo numero ce ne sono ${r.b.length}. La scelta resta salvata.</p>`;
  else h=`<span class="sub">CardTrader</span><strong>Prezzo non disponibile</strong><p class="sub">${r.no?'Set non trovato':'Carta non riconosciuta con certezza'}</p>`;
  const sc=r&&!r.gira&&r.b?.length&&(!r.s||r.apre);if(sc)sotto=`<div class="vers">${r.b.map(b=>`<button data-ct="usa" data-x="${esc(b[0])}" data-id="${v.id}" aria-pressed="${r.s==b}">${b[4]?`<img alt="" loading="lazy" src="${esc(imCT(b[4]))}">`:''}<span><b>${esc(b[1])}</b><br>${esc([b[3],b[2]].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
- if(r&&!r.gira&&r.e)sotto+=`<button data-ct="rifai" data-id="${v.id}">Riprova</button>`;else if(x&&tok)sotto+=`<button data-ct="rifai" data-id="${v.id}"${r?.gira?' disabled':''}>${r?.gira?'Aggiorno…':'Aggiorna prezzo'}</button>`;if(r&&!r.gira&&!r.e&&r.s&&r.b.length>1)sotto+=`<button data-ct="versioni" data-id="${v.id}">${r.apre?'Chiudi versioni':'Non è questa versione?'}</button>`;
+ if(r&&!r.gira&&r.e)sotto+=`<button data-ct="rifai" data-id="${v.id}">Riprova</button>`;if(r&&!r.gira&&!r.e&&r.s&&r.b.length>1)sotto+=`<button data-ct="versioni" data-id="${v.id}">${r.apre?'Chiudi versioni':'Non è questa versione?'}</button>`;
  return`<div class="zb">${h}</div>${sotto}`}
 const disP=v=>{for(const e of $('di').querySelectorAll(`[data-prz="${CSS.escape(v.id)}"]`))e.innerHTML=box(v);disZ(v.id);totV()};
 /* prezzo in breve, nei set e nella lista. P['#chiave'] = quando è stato letto un set; P['#w2'] = carte senza abbinamento: [1 da scegliere o 2 non trovata, quando] */

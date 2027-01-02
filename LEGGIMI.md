@@ -1,5 +1,5 @@
 # TCG
-Versione 0.49.2
+Versione 0.49.3
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -83,7 +83,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - Dalla 0.31.0: valore in "Tutte le mie carte" (gioco aperto, copie doppie comprese) e nell'album (solo possedute). `pagina()` dice quali carte sommare, `prezziV()` le legge: oltre 4 carte dello stesso set con una richiesta sola, altrimenti una alla volta.
 - Dalla 0.32.0: su CardTrader le Classic (30° e Gran Festa) e altre carte hanno il numero con la sigla del set di origine ("BRS 123", "BS 002") oppure solo nella versione ("... | 123/172"): `kCT()` e `numeri()` leggono entrambe. I numeri italiani delle Classic (4/102, 123/172...) sono quelli stampati: corretti.
 - Dalla 0.38.0: variazione di prezzo in "Da comprare" e nella carta aperta (`delta`), calcolata da `metti()`: in `P` `v` = ultimo prezzo diverso, `d` = invariato da, `u` = ultimo prezzo noto se ora non ci sono copie. Se il nuovo prezzo è uguale resta l'ultima variazione vera. Cambiando scheda CardTrader si riparte da zero.
-- "Aggiorna prezzi" (`rif` = carte da rileggere anche se lette da meno di 12 ore) segue il filtro Tutte / One Piece / Pokémon; "Aggiorna prezzo" nella carta aperta.
+- "Aggiorna prezzi" (`rif` = carte da rileggere anche se lette da meno di 12 ore) segue il filtro Tutte / One Piece / Pokémon; nella carta aperta "Letto ... · Aggiorna" sta dentro il riquadro del prezzo (`box`, dalla 0.49.3), per One Piece e Pokémon.
 
 ## Navigazione e pagine iniziali
 - Barra in alto fissa. `pila`: pagine lasciate, con posizione e filtri; `segna()` la aggiorna dopo ogni tocco, `indietro()` torna alla precedente. La cronologia del browser la segue, per il gesto dal bordo.
@@ -167,7 +167,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 - `FX` in `sfida.js`: effetti di 1.538 carte ricavati in automatico dai testi inglesi di opjson. Una carta entra solo se tutto il testo è stato capito; le altre restano a mano. Il significato dei codici è nel commento sopra `te`.
 - `daFX` trasforma ogni carta in una voce di `E`; `testoFX` scrive il testo in italiano. Le carte scritte a mano in `E` e `PRONTE` hanno la precedenza.
 - Nuovo nel motore: effetti sempre attivi (`au`, `cf`, `na`, `ik`, `ib`), "quando blocca" (`ob`), costo cambiato per un tempo (`cg`), parole chiave che durano (`kl`, `kb`).
-- Lettura del testo: in "Se..., fai A. Poi B" la condizione vale anche per B.
+- Regola confermata dal regolamento Bandai 1.2.2 (4-10): in "Se..., fai A. Poi B", se la condizione manca salta anche B.
 - Il computer sceglie con un punteggio (`val`, `vk`): semplice, non guarda i turni dopo.
 - `impara.js`: legge i testi dei nuovi set e prepara `FX`. Non fa parte dell'app.
 
