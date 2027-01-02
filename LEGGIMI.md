@@ -1,5 +1,5 @@
 # TCG
-Versione 0.55.0
+Versione 0.55.1
 
 App personale per la collezione di carte One Piece e Pokémon, da usare con GitHub Pages.
 
@@ -202,7 +202,7 @@ App personale per la collezione di carte One Piece e Pokémon, da usare con GitH
 ## Dal dettaglio della carta al set (0.53.0)
 - Il nome del set nella scheda (`setBt`) apre il set in Consulta, nella lingua della carta, sulla carta evidenziata (`vaiSet`). Indietro torna alla pagina di prima e rimette la lingua che c'era (`lgP`). Le raccolte fuori dalle ere restano testo.
 - One Piece: il set è quello della versione, non quello del numero (una ristampa porta al set in cui è uscita).
-- Ultime ricerche (0.54.0): una riga si elimina strisciando a sinistra (`crG`, `ceElim`), con Annulla.
+- Ultime ricerche (0.54.0): una riga si elimina strisciando a sinistra (`crG`, `ceElim`), con Annulla. Il nome non deve mai uscire dallo schermo: la riga si stringe e "Elimina" entra da destra.
 
 ## Aura Seeker, M7 (0.55.0)
 - 114 carte: 78 numerate più 36 oltre la numerazione. Numero, nome giapponese e rarità dall'elenco di Samurai Sword Tokyo, confrontato con Limitless (001-078); al 27/11/2026 il sito ufficiale ne mostrava 79.
